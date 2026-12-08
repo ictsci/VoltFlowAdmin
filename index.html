@@ -1,87 +1,104 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="light">
+<html lang="th" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ศูนย์ควบคุมผู้ดูแลระบบ | VoltFlow</title>
+  <title>ศูนย์ควบคุมผู้ดูแลระบบ | VoltFlow Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --forest-deep: #0F1F17;
-      --forest-primary: #1E3A2E;
-      --forest-moss: #3E5A3F;
-      --sage-muted: #6B7F67;
-      --sage-light: #C7CBB8;
-      --olive-charcoal: #3D4337;
+      --bg-page: #0a0a0a;
+      --bg-elevated: #121212;
+      --bg-card: rgba(18, 18, 18, 0.92);
+      --bg-subtle: #181818;
+      --text-primary: #ffffff;
+      --text-secondary: #d4d7dc;
+      --text-muted: #9aa0a6;
+      --border-color: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --accent-lime: #d7f36a;
+      --pill-white-bg: #ffffff;
+      --pill-white-text: #0a0a0a;
+      --scanline-color: rgba(255, 255, 255, 0.038);
 
-      --bg-page: #F4F5F0;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #EAECE4;
-      --text-primary: #0F1F17;
-      --text-secondary: #3D4337;
-      --text-muted: #6B7F67;
-      --border-color: #C7CBB8;
-      --accent-bg: #1E3A2E;
-      --accent-hover: #0F1F17;
-      --badge-paid-bg: #E3EDE5;
-      --badge-paid-text: #1E3A2E;
-      --badge-unpaid-bg: #F3EFE2;
-      --badge-unpaid-text: #5C4918;
-      --badge-overdue-bg: #F5E2E2;
-      --badge-overdue-text: #7A1C1C;
-      --badge-pending-bg: #E4ECE9;
-      --badge-pending-text: #3E5A3F;
-      --shadow-sm: 0 2px 8px rgba(15, 31, 23, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 31, 23, 0.10);
+      --badge-paid-bg: rgba(215, 243, 106, 0.14);
+      --badge-paid-text: #d7f36a;
+      --badge-unpaid-bg: rgba(255, 255, 255, 0.10);
+      --badge-unpaid-text: #ffffff;
+      --badge-overdue-bg: rgba(239, 68, 68, 0.18);
+      --badge-overdue-text: #fca5a5;
+      --badge-pending-bg: rgba(154, 160, 166, 0.16);
+      --badge-pending-text: #d4d7dc;
+      --shadow-md: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    [data-theme="dark"] {
-      --bg-page: #0F1F17;
-      --bg-card: #1E3A2E;
-      --bg-subtle: #162C22;
-      --text-primary: #F2F4EE;
-      --text-secondary: #C7CBB8;
-      --text-muted: #98A894;
-      --border-color: #3D4337;
-      --accent-bg: #3E5A3F;
-      --accent-hover: #6B7F67;
-      --badge-paid-bg: #274939;
-      --badge-paid-text: #C7CBB8;
-      --badge-unpaid-bg: #3D3824;
-      --badge-unpaid-text: #E6D6A8;
-      --badge-overdue-bg: #4A2323;
-      --badge-overdue-text: #F2B8B8;
-      --badge-pending-bg: #2A4638;
-      --badge-pending-text: #C7CBB8;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    [data-theme="light"] {
+      --bg-page: #f5f5f7;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #ebebef;
+      --text-primary: #0a0a0a;
+      --text-secondary: #2c2f33;
+      --text-muted: #5f6368;
+      --border-color: rgba(10, 10, 10, 0.14);
+      --border-strong: rgba(10, 10, 10, 0.28);
+      --accent-lime: #5a7800;
+      --pill-white-bg: #0a0a0a;
+      --pill-white-text: #ffffff;
+      --scanline-color: rgba(0, 0, 0, 0.025);
+
+      --badge-paid-bg: #e7f4d2;
+      --badge-paid-text: #324700;
+      --badge-unpaid-bg: #eceef2;
+      --badge-unpaid-text: #1f2328;
+      --badge-overdue-bg: #fee2e2;
+      --badge-overdue-text: #991b1b;
+      --badge-pending-bg: #e5e7eb;
+      --badge-pending-text: #374151;
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.08);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'IBM Plex Sans Thai', sans-serif;
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
       background-color: var(--bg-page);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--scanline-color) 0px,
+        var(--scanline-color) 1px,
+        transparent 1px,
+        transparent 4px
+      );
       color: var(--text-primary);
-      line-height: 1.6;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
+    /* Top Bar */
     .topbar {
-      background-color: var(--forest-deep);
-      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 60;
       padding: 14px 24px;
-      border-bottom: 1px solid var(--olive-charcoal);
+      background: rgba(10, 10, 10, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    [data-theme="light"] .topbar {
+      background: rgba(245, 245, 247, 0.9);
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -90,276 +107,402 @@
       gap: 12px;
     }
 
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .topbar-actions {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+    }
+
+    .brand-title {
+      font-family: 'Silkscreen', 'IBM Plex Sans Thai', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .status-micro-badge {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--accent-lime);
+    }
+
+    .sync-badge {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .sync-badge.online {
+      border-color: rgba(215, 243, 106, 0.4);
+      color: var(--accent-lime);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .theme-group {
       display: inline-flex;
-      background: var(--forest-primary);
-      border: 1px solid var(--olive-charcoal);
-      border-radius: 8px;
-      overflow: hidden;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
     }
 
     .theme-btn {
       background: transparent;
-      color: var(--sage-light);
+      color: var(--text-muted);
       border: none;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .theme-btn.active {
-      background: var(--forest-moss);
-      color: #FFFFFF;
-      font-weight: 600;
+      background: var(--pill-white-bg);
+      color: var(--pill-white-text);
+      font-weight: 700;
     }
 
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 24px 20px;
-    }
-
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: all 0.15s ease;
+      transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .btn-primary {
-      background-color: var(--accent-bg);
-      color: #FFFFFF;
+      background-color: var(--pill-white-bg);
+      color: var(--pill-white-text);
+      font-weight: 700;
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .btn-accent {
+      background-color: var(--accent-lime);
+      color: #0a0a0a;
+      font-weight: 700;
     }
 
     .btn-outline {
-      background-color: transparent;
-      border-color: var(--border-color);
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
       color: var(--text-primary);
     }
 
-    .btn-outline:hover {
-      background-color: var(--bg-subtle);
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
     }
 
     .btn-danger {
-      background-color: #7A1C1C;
-      color: #FFFFFF;
+      background-color: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
 
-    .btn-top {
-      background-color: var(--forest-primary);
-      border-color: var(--olive-charcoal);
-      color: #FFFFFF;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+    [data-theme="light"] .btn-danger {
+      color: #991b1b;
     }
 
-    .btn-top:hover {
-      background-color: var(--forest-moss);
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.78rem;
     }
 
-    /* Login */
+    /* Container & Header */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .arcade-pill-label {
+      display: inline-block;
+      background: var(--pill-white-bg);
+      color: var(--pill-white-text);
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .page-title {
+      font-family: 'Silkscreen', 'IBM Plex Sans Thai', sans-serif;
+      font-size: clamp(1.7rem, 3.8vw, 2.9rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .page-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Login Stage */
+    .login-stage {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
     .login-box {
-      max-width: 400px;
-      margin: 60px auto;
+      width: 100%;
+      max-width: 440px;
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 32px;
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 40px 32px;
       box-shadow: var(--shadow-md);
     }
 
-    .login-box h1 {
-      font-size: 1.35rem;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    /* BPM Phase Tabs */
+    /* Pill Tabs */
     .tabs-nav {
       display: flex;
-      gap: 8px;
-      background: var(--bg-card);
-      padding: 6px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-      margin-bottom: 24px;
-      overflow-x: auto;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
     }
 
     .tab-btn {
-      flex: 1;
-      min-width: 165px;
-      padding: 10px 14px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
     .tab-btn.active {
-      background: var(--accent-bg);
-      color: #FFFFFF;
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+      background: rgba(215, 243, 106, 0.06);
     }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel {
+      display: none;
+    }
 
-    /* Cards & Grids */
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Grids & Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 22px 24px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-val {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .kpi-val.accent {
+      color: var(--accent-lime);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 24px;
+    }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .grid-2, .grid-equal { grid-template-columns: 1fr; }
+    }
+
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 20px;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border-color);
       flex-wrap: wrap;
       gap: 10px;
     }
 
     .card-title {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 700;
     }
 
-    .grid-2 {
+    /* Form Controls */
+    .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 14px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
     }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
+    .form-group {
+      margin-bottom: 16px;
     }
-
-    @media (max-width: 960px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-label {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    /* Forms */
-    .form-group { margin-bottom: 14px; }
 
     .form-label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text-secondary);
+      margin-bottom: 6px;
+      color: var(--text-muted);
     }
 
     .form-control {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      background-color: var(--bg-page);
+      padding: 11px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background-color: var(--bg-subtle);
       color: var(--text-primary);
       font-size: 0.92rem;
     }
 
     .form-control:focus {
       outline: none;
-      border-color: var(--forest-moss);
+      border-color: var(--accent-lime);
     }
 
-    .switch-row {
+    .checkbox-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
       padding: 10px 14px;
+      border-radius: 14px;
       background: var(--bg-subtle);
-      border-radius: 8px;
-      margin-bottom: 10px;
       border: 1px solid var(--border-color);
+      margin-bottom: 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
     }
 
     /* Tables */
-    .table-wrap { overflow-x: auto; }
+    .table-wrap {
+      overflow-x: auto;
+    }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     th, td {
-      padding: 11px 12px;
+      padding: 12px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
     }
 
     th {
       background-color: var(--bg-subtle);
       font-weight: 600;
-      color: var(--text-secondary);
-      white-space: nowrap;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .text-right { text-align: right; }
@@ -368,108 +511,119 @@
     /* Badges */
     .badge {
       display: inline-block;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
       font-weight: 600;
+      border: 1px solid transparent;
     }
 
-    .badge-paid { background: var(--badge-paid-bg); color: var(--badge-paid-text); }
-    .badge-unpaid { background: var(--badge-unpaid-bg); color: var(--badge-unpaid-text); }
-    .badge-overdue { background: var(--badge-overdue-bg); color: var(--badge-overdue-text); }
-    .badge-pending { background: var(--badge-pending-bg); color: var(--badge-pending-text); }
-
-    /* Preview Box */
-    .preview-panel {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 18px;
+    .badge-paid {
+      background: var(--badge-paid-bg);
+      color: var(--badge-paid-text);
+      border-color: rgba(215, 243, 106, 0.35);
+    }
+    .badge-unpaid {
+      background: var(--badge-unpaid-bg);
+      color: var(--badge-unpaid-text);
+      border-color: var(--border-strong);
+    }
+    .badge-overdue {
+      background: var(--badge-overdue-bg);
+      color: var(--badge-overdue-text);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .badge-pending {
+      background: var(--badge-pending-bg);
+      color: var(--badge-pending-text);
+      border-color: var(--border-color);
     }
 
-    .preview-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 0;
-      font-size: 0.9rem;
-      border-bottom: 1px dashed var(--border-color);
-    }
-
-    .preview-total {
-      display: flex;
-      justify-content: space-between;
-      padding-top: 12px;
-      margin-top: 6px;
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    /* Banner Manager */
-    .banner-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .banner-item {
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--bg-page);
-    }
-
-    .banner-item img {
-      width: 100%;
-      height: 110px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .banner-item-actions {
-      padding: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-    }
-
-    /* Alert & Toast */
+    /* Alerts & Toast */
     .alert-box {
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
       font-size: 0.88rem;
+      border: 1px solid var(--border-strong);
       background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
     }
 
     .alert-danger {
       background: var(--badge-overdue-bg);
       color: var(--badge-overdue-text);
-      border-color: var(--badge-overdue-text);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
-    .toast {
+    .alert-success {
+      background: var(--badge-paid-bg);
+      color: var(--badge-paid-text);
+      border-color: rgba(215, 243, 106, 0.45);
+    }
+
+    .toast-banner {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--forest-deep);
-      color: #FFFFFF;
-      border: 1px solid var(--sage-muted);
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      z-index: 200;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-lime);
+      color: var(--text-primary);
+      padding: 14px 22px;
+      border-radius: 999px;
       box-shadow: var(--shadow-md);
-      display: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      max-width: 90vw;
+    }
+
+    /* Banner Upload Manager */
+    .banner-upload-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      background: var(--bg-subtle);
+      margin-bottom: 18px;
+    }
+
+    .banner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .banner-item-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .banner-thumb {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      background: #000000;
+      display: block;
+    }
+
+    .banner-item-actions {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 31, 23, 0.72);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -477,18 +631,21 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal-card {
-      background: var(--bg-card);
+      background: var(--bg-elevated);
       color: var(--text-primary);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      max-width: 560px;
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      max-width: 640px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
     }
 
     .hidden { display: none !important; }
@@ -496,148 +653,258 @@
 </head>
 <body>
 
-  <!-- Top Bar -->
+  <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-title" id="adminBrandTitle">VoltFlow</div>
+      <div class="topbar-left">
+        <div class="brand-pill">
+          <span class="brand-title" id="topProjectName">VoltFlow</span>
+          <span class="status-micro-badge">ADMIN</span>
+        </div>
+        <span class="sync-badge" id="cloudSyncStatus">SUPABASE: CONNECTING</span>
+      </div>
       <div class="topbar-actions">
         <div class="theme-group" role="group" aria-label="โหมดสีหน้าจอ">
           <button type="button" class="theme-btn" data-theme-val="light" onclick="setTheme('light')">สว่าง</button>
           <button type="button" class="theme-btn" data-theme-val="dark" onclick="setTheme('dark')">มืด</button>
           <button type="button" class="theme-btn" data-theme-val="system" onclick="setTheme('system')">ตามระบบ</button>
         </div>
-        <button type="button" class="btn btn-top" onclick="syncAllData(true)">รีเฟรช</button>
-        <button type="button" class="btn btn-top hidden" id="adminLogoutBtn" onclick="logoutAdmin()">ออกจากระบบ</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="syncAllData(true)">ซิงก์ฐานข้อมูล</button>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="adminLogoutBtn" onclick="logoutAdmin()">ออกจากระบบ</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Admin Login -->
-    <section id="adminLoginView" class="login-box">
-      <h1>เข้าสู่ระบบผู้ดูแลระบบ</h1>
+  <!-- Admin Login View -->
+  <section id="adminLoginView" class="login-stage">
+    <div class="login-box">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <span class="arcade-pill-label">CONTROL CENTER</span>
+        <h1 style="font-family: 'Silkscreen', 'IBM Plex Sans Thai', sans-serif; font-size: 1.55rem; text-transform: uppercase;">เข้าสู่ระบบผู้ดูแล</h1>
+      </div>
       <div id="adminLoginError" class="alert-box alert-danger hidden"></div>
       <form onsubmit="handleAdminLogin(event)">
         <div class="form-group">
           <label class="form-label" for="adminPassInput">รหัสผ่านผู้ดูแลระบบ</label>
-          <input type="password" id="adminPassInput" class="form-control" required placeholder="ระบุรหัสผ่าน" />
+          <input type="password" id="adminPassInput" class="form-control" required placeholder="ระบุรหัสผ่านผู้ดูแล" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">เข้าสู่ระบบ</button>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">เข้าสู่ศูนย์ควบคุม</button>
       </form>
-    </section>
+    </div>
+  </section>
 
-    <!-- Admin Control Center -->
-    <section id="adminPortalView" class="hidden">
-      <nav class="tabs-nav" role="tablist">
-        <button type="button" class="tab-btn active" onclick="switchTab('phaseDesign', this)">1. จัดการห้องพัก</button>
-        <button type="button" class="tab-btn" onclick="switchTab('phaseModel', this)">2. ตั้งค่าระบบและ API</button>
-        <button type="button" class="tab-btn" onclick="switchTab('phaseExecute', this)">3. จดมิเตอร์และตรวจสลิป</button>
-        <button type="button" class="tab-btn" onclick="switchTab('phaseMonitor', this)">4. รายงานการเงินและประวัติ</button>
-        <button type="button" class="tab-btn" onclick="switchTab('phaseOptimize', this)">5. วิเคราะห์และ RPA</button>
-      </nav>
+  <!-- Admin Dashboard View -->
+  <main id="adminDashboardView" class="container hidden">
+    <div class="page-header">
+      <span class="arcade-pill-label">SUPABASE CLOUD SYNCED</span>
+      <h1 class="page-title" id="dashboardProjectTitle">ศูนย์ควบคุมผู้ดูแลระบบ</h1>
+      <p class="page-sub">ข้อมูลทั้งหมดถูกบันทึกลงฐานข้อมูลกลาง สามารถเปิดตรวจสอบและแก้ไขจากทุกเบราว์เซอร์ได้ทันที</p>
+    </div>
 
-      <!-- Phase 1: Design (Rooms & Maintenance) -->
-      <div id="phaseDesign" class="tab-panel active">
-        <div class="grid-2">
-          <!-- Upsert Room Form -->
-          <div class="card">
-            <div class="card-header">
-              <span class="card-title">บันทึกข้อมูลห้องพัก</span>
-              <button type="button" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="resetRoomForm()">ล้างฟอร์ม</button>
-            </div>
-            <form onsubmit="upsertRoom(event)">
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label" for="rmId">รหัสห้อง</label>
-                  <input type="text" id="rmId" class="form-control" required placeholder="เช่น 101" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="rmBuilding">อาคาร</label>
-                  <input type="text" id="rmBuilding" class="form-control" required value="อาคาร A" />
-                </div>
-              </div>
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav" role="tablist">
+      <button type="button" class="tab-btn active" onclick="switchAdminTab('tabSlips', this)">ตรวจสอบสลิปและภาพรวม</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('tabBilling', this)">จดมิเตอร์และออกบิล</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('tabRooms', this)">จัดการห้องพักและผู้เช่า</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('tabMaintAdmin', this)">รายการแจ้งซ่อม</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('tabSettings', this)">ตั้งค่าระบบและแบนเนอร์</button>
+      <button type="button" class="tab-btn" onclick="switchAdminTab('tabLogs', this)">ประวัติการทำงาน</button>
+    </nav>
 
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label" for="rmTenantName">ชื่อผู้เช่า</label>
-                  <input type="text" id="rmTenantName" class="form-control" placeholder="ชื่อ-นามสกุล" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="rmStatus">สถานะห้อง</label>
-                  <select id="rmStatus" class="form-control">
-                    <option value="OCCUPIED">OCCUPIED (มีผู้เช่า)</option>
-                    <option value="VACANT">VACANT (ห้องว่าง)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid-3">
-                <div class="form-group">
-                  <label class="form-label" for="rmEmail">อีเมล</label>
-                  <input type="email" id="rmEmail" class="form-control" placeholder="email@example.com" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="rmPhone">เบอร์โทรศัพท์</label>
-                  <input type="text" id="rmPhone" class="form-control" placeholder="08XXXXXXXX" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="rmPin">รหัส PIN ผู้เช่า</label>
-                  <input type="text" id="rmPin" class="form-control" required value="1234" />
-                </div>
-              </div>
-
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label" for="rmRent">ค่าเช่าพื้นฐาน (บาท)</label>
-                  <input type="number" step="0.01" id="rmRent" class="form-control" required value="4000" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="rmCommon">ค่าส่วนกลาง (บาท)</label>
-                  <input type="number" step="0.01" id="rmCommon" class="form-control" required value="300" />
-                </div>
-              </div>
-
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label" for="rmWater">เลขมิเตอร์น้ำตั้งต้น</label>
-                  <input type="number" step="0.01" id="rmWater" class="form-control" required value="0" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="rmElectric">เลขมิเตอร์ไฟตั้งต้น</label>
-                  <input type="number" step="0.01" id="rmElectric" class="form-control" required value="0" />
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">บันทึกข้อมูลห้องพัก</button>
-            </form>
-          </div>
-
-          <!-- Maintenance Management -->
-          <div class="card">
-            <div class="card-header">
-              <span class="card-title">รายการคำร้องแจ้งซ่อม</span>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>ห้อง</th>
-                    <th>หมวดหมู่</th>
-                    <th>รายละเอียด</th>
-                    <th>สถานะ</th>
-                    <th>จัดการ</th>
-                  </tr>
-                </thead>
-                <tbody id="adminMaintBody"></tbody>
-              </table>
-            </div>
-          </div>
+    <!-- Tab 1: Overview & Slip Verification -->
+    <div id="tabSlips" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">ห้องพักทั้งหมดในระบบ</div>
+          <div class="kpi-val" id="kpiTotalRooms">0</div>
         </div>
+        <div class="kpi-card">
+          <div class="kpi-label">สลิปรอตรวจสอบ</div>
+          <div class="kpi-val accent" id="kpiPendingSlips">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">บิลค้างชำระ / เกินกำหนด</div>
+          <div class="kpi-val" id="kpiUnpaidBills">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ยอดรับชำระแล้วสะสม (บาท)</div>
+          <div class="kpi-val accent" id="kpiTotalPaid">0.00</div>
+        </div>
+      </div>
 
-        <!-- Rooms Table -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">รายการรอตรวจสอบหลักฐานการโอนเงิน</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="runOverdueCheck()">ตรวจสอบบิลเกินกำหนดอัตโนมัติ</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>เลขที่บิล</th>
+                <th>ห้อง</th>
+                <th>รอบเดือน</th>
+                <th class="text-right">ยอดสุทธิ (บาท)</th>
+                <th class="text-center">หลักฐานโอนเงิน</th>
+                <th class="text-center">ดำเนินการ</th>
+              </tr>
+            </thead>
+            <tbody id="pendingSlipsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Meter Reading & Billing -->
+    <div id="tabBilling" class="tab-panel">
+      <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">ทะเบียนห้องพักทั้งหมด</span>
+            <span class="card-title">บันทึกเลขมิเตอร์และออกใบแจ้งหนี้</span>
+          </div>
+          <form onsubmit="createOrUpdateBill(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="billRoomSelect">เลือกห้องพัก</label>
+                <select id="billRoomSelect" class="form-control" required onchange="onSelectBillRoom()"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="billMonthInput">รอบเดือน (YYYY-MM)</label>
+                <input type="month" id="billMonthInput" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="billWaterPrev">มิเตอร์น้ำครั้งก่อน</label>
+                <input type="number" step="0.01" id="billWaterPrev" class="form-control" required oninput="recalcBillPreview()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="billWaterCurr">มิเตอร์น้ำครั้งนี้</label>
+                <input type="number" step="0.01" id="billWaterCurr" class="form-control" required oninput="recalcBillPreview()" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="billElecPrev">มิเตอร์ไฟครั้งก่อน</label>
+                <input type="number" step="0.01" id="billElecPrev" class="form-control" required oninput="recalcBillPreview()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="billElecCurr">มิเตอร์ไฟครั้งนี้</label>
+                <input type="number" step="0.01" id="billElecCurr" class="form-control" required oninput="recalcBillPreview()" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="billDueDate">วันครบกำหนดชำระ</label>
+                <input type="date" id="billDueDate" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="billLateFee">ค่าปรับล่าช้า (บาท)</label>
+                <input type="number" step="0.01" id="billLateFee" class="form-control" value="0" oninput="recalcBillPreview()" />
+              </div>
+            </div>
+
+            <div class="alert-box" id="billCalcPreview">
+              สรุปยอดคำนวณ: ค่าน้ำ 0.00 บาท | ค่าไฟ 0.00 บาท | รวมสุทธิ 0.00 บาท
+            </div>
+
+            <button type="submit" id="saveBillBtn" class="btn btn-primary" style="width: 100%;">บันทึกใบแจ้งหนี้ลงฐานข้อมูล</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">รายการใบแจ้งหนี้ทั้งหมด</span>
+            <select id="billFilterStatus" class="form-control" style="width: auto; padding: 6px 12px;" onchange="renderAllBillsTable()">
+              <option value="ALL">ทุกสถานะ</option>
+              <option value="UNPAID">รอชำระเงิน</option>
+              <option value="SLIP_SUBMITTED">รอตรวจสอบสลิป</option>
+              <option value="OVERDUE">เกินกำหนดชำระ</option>
+              <option value="PAID">ชำระแล้ว</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>เลขที่บิล</th>
+                  <th>ห้อง</th>
+                  <th>เดือน</th>
+                  <th class="text-right">ยอดสุทธิ</th>
+                  <th class="text-center">สถานะ</th>
+                  <th class="text-center">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="allBillsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Rooms & Tenants Management -->
+    <div id="tabRooms" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title" id="roomFormTitle">เพิ่ม / แก้ไขข้อมูลห้องพัก</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetRoomForm()">ล้างฟอร์ม</button>
+          </div>
+          <form onsubmit="saveRoomData(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="roomIdInput">รหัสห้องพัก</label>
+                <input type="text" id="roomIdInput" class="form-control" required placeholder="เช่น 101" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="roomBuildingInput">อาคาร / โซน</label>
+                <input type="text" id="roomBuildingInput" class="form-control" required placeholder="เช่น อาคาร A" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="roomTenantInput">ชื่อผู้เช่า</label>
+                <input type="text" id="roomTenantInput" class="form-control" placeholder="ระบุชื่อ-นามสกุลผู้เช่า" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="roomPinInput">รหัสผ่าน PIN ผู้เช่า</label>
+                <input type="text" id="roomPinInput" class="form-control" required placeholder="เช่น 1234" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="roomRentInput">ค่าเช่าห้องพื้นฐาน (บาท/เดือน)</label>
+                <input type="number" step="0.01" id="roomRentInput" class="form-control" required value="4000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="roomCommonInput">ค่าบริการส่วนกลาง (บาท/เดือน)</label>
+                <input type="number" step="0.01" id="roomCommonInput" class="form-control" required value="300" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="roomWaterPrevInput">เลขมิเตอร์น้ำเริ่มต้น</label>
+                <input type="number" step="0.01" id="roomWaterPrevInput" class="form-control" required value="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="roomElecPrevInput">เลขมิเตอร์ไฟเริ่มต้น</label>
+                <input type="number" step="0.01" id="roomElecPrevInput" class="form-control" required value="0" />
+              </div>
+            </div>
+
+            <button type="submit" id="saveRoomBtn" class="btn btn-primary" style="width: 100%;">บันทึกข้อมูลห้องพักลงฐานข้อมูล</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">รายชื่อห้องพักทั้งหมด</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -648,10 +915,7 @@
                   <th>ผู้เช่า</th>
                   <th>PIN</th>
                   <th class="text-right">ค่าเช่า+ส่วนกลาง</th>
-                  <th class="text-right">มิเตอร์น้ำ</th>
-                  <th class="text-right">มิเตอร์ไฟ</th>
-                  <th class="text-center">สถานะ</th>
-                  <th class="text-center">ดำเนินการ</th>
+                  <th class="text-center">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="roomsTableBody"></tbody>
@@ -659,326 +923,203 @@
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Phase 2: Model (Rules, External APIs & Tenant Banners) -->
-      <div id="phaseModel" class="tab-panel">
-        <form onsubmit="saveWorkflowRules(event)">
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">ตั้งค่าอัตราบริการและกฎธุรกิจ</span>
-              </div>
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label" for="cfgProjectName">ชื่อโครงการ</label>
-                  <input type="text" id="cfgProjectName" class="form-control" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cfgPromptPay">หมายเลข PromptPay</label>
-                  <input type="text" id="cfgPromptPay" class="form-control" required />
-                </div>
-              </div>
+    <!-- Tab 4: Maintenance Requests Admin -->
+    <div id="tabMaintAdmin" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">รายการคำร้องแจ้งซ่อมจากผู้เช่า</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รหัสคำร้อง</th>
+                <th>ห้อง</th>
+                <th>วันที่แจ้ง</th>
+                <th>หมวดหมู่</th>
+                <th>รายละเอียดอาการ</th>
+                <th>สถานะและหมายเหตุผู้ดูแล</th>
+                <th class="text-center">บันทึก</th>
+              </tr>
+            </thead>
+            <tbody id="adminMaintBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
 
-              <div class="grid-3">
-                <div class="form-group">
-                  <label class="form-label" for="cfgWaterRate">อัตราค่าน้ำ (บาท/หน่วย)</label>
-                  <input type="number" step="0.01" id="cfgWaterRate" class="form-control" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cfgWaterMin">ค่าน้ำขั้นต่ำ (บาท)</label>
-                  <input type="number" step="0.01" id="cfgWaterMin" class="form-control" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cfgElectricRate">อัตราค่าไฟ (บาท/หน่วย)</label>
-                  <input type="number" step="0.01" id="cfgElectricRate" class="form-control" required />
-                </div>
-              </div>
+    <!-- Tab 5: System Rules, API Keys & Real Banner Image Upload -->
+    <div id="tabSettings" class="tab-panel">
+      <!-- Real Banner Upload Section -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">จัดการรูปภาพแบนเนอร์หน้าพอร์ทัลผู้เช่า (อัปโหลดภาพจริงลงฐานข้อมูล)</span>
+        </div>
 
-              <div class="grid-3">
-                <div class="form-group">
-                  <label class="form-label" for="cfgDueDay">วันครบกำหนดชำระ (1-28)</label>
-                  <input type="number" min="1" max="28" id="cfgDueDay" class="form-control" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cfgLateFee">ค่าปรับล่าช้า (บาท/วัน)</label>
-                  <input type="number" step="0.01" id="cfgLateFee" class="form-control" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cfgAdminPass">รหัสผ่านผู้ดูแลระบบ</label>
-                  <input type="text" id="cfgAdminPass" class="form-control" required />
-                </div>
-              </div>
+        <div class="banner-upload-zone">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label" for="bannerFileInput">เลือกไฟล์รูปภาพแบนเนอร์จากอุปกรณ์ (รองรับ JPG, PNG, WEBP สามารถเลือกพร้อมกันได้หลายภาพ)</label>
+            <input type="file" id="bannerFileInput" accept="image/*" multiple class="form-control" />
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="uploadBannerBtn" class="btn btn-accent" onclick="handleBannerFileUpload()">อัปโหลดรูปภาพแบนเนอร์และบันทึกลงฐานข้อมูล</button>
+          </div>
+          <div id="bannerUploadStatus" class="alert-box hidden" style="margin-top: 12px; margin-bottom: 0;"></div>
+        </div>
 
-              <div class="switch-row">
-                <label for="cfgRpaOverdue" style="font-weight: 600; font-size: 0.9rem;">RPA ปรับสถานะเกินกำหนดและคำนวณค่าปรับอัตโนมัติ</label>
-                <input type="checkbox" id="cfgRpaOverdue" style="width: 18px; height: 18px;" />
-              </div>
+        <div class="form-row" style="align-items: end;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="bannerUrlManualInput">หรือเพิ่มด้วยลิงก์ URL รูปภาพภายนอก</label>
+            <input type="url" id="bannerUrlManualInput" class="form-control" placeholder="https://example.com/banner.jpg" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline" style="width: 100%;" onclick="addManualBannerUrl()">เพิ่มลิงก์แบนเนอร์</button>
+          </div>
+        </div>
 
-              <div class="switch-row">
-                <label for="cfgRpaReceipt" style="font-weight: 600; font-size: 0.9rem;">RPA ออกใบเสร็จรับเงินอัตโนมัติเมื่อสลิปผ่านการตรวจสอบ</label>
-                <input type="checkbox" id="cfgRpaReceipt" style="width: 18px; height: 18px;" />
-              </div>
+        <div class="banner-grid" id="bannerPreviewGrid"></div>
+      </div>
+
+      <!-- Rules & API Configuration -->
+      <form onsubmit="saveWorkflowRules(event)">
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">ตั้งค่าโครงการ อัตราค่าบริการ และ PromptPay</span>
             </div>
 
-            <div class="card">
-              <div class="card-header">
-                <span class="card-title">การเชื่อมต่อ API ภายนอก</span>
+            <div class="form-group">
+              <label class="form-label" for="cfgProjectName">ชื่อโครงการ / หอพัก</label>
+              <input type="text" id="cfgProjectName" class="form-control" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="cfgPromptPay">หมายเลข PromptPay รับชำระเงิน</label>
+                <input type="text" id="cfgPromptPay" class="form-control" required />
               </div>
               <div class="form-group">
-                <label class="form-label" for="cfgGeminiKey">Google AI Studio API Key (ระบบผู้ช่วยผู้เช่า)</label>
-                <input type="password" id="cfgGeminiKey" class="form-control" placeholder="ระบุคีย์ API จาก Google AI Studio (AIzaSy...)" />
+                <label class="form-label" for="cfgAdminPass">รหัสผ่านเข้าสู่ระบบผู้ดูแล</label>
+                <input type="text" id="cfgAdminPass" class="form-control" required />
               </div>
+            </div>
 
+            <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="cfgSlipEndpoint">Slip Verification API Endpoint</label>
-                <input type="url" id="cfgSlipEndpoint" class="form-control" placeholder="https://api.slipok.com/api/line/apikey/..." />
+                <label class="form-label" for="cfgWaterRate">ค่าน้ำประปา (บาท/หน่วย)</label>
+                <input type="number" step="0.01" id="cfgWaterRate" class="form-control" required />
               </div>
-
               <div class="form-group">
-                <label class="form-label" for="cfgSlipKey">Slip Verification API Key</label>
-                <input type="password" id="cfgSlipKey" class="form-control" placeholder="ระบุคีย์ API ตรวจสอบสลิป" />
-              </div>
-
-              <hr style="border: none; border-top: 1px solid var(--border-color); margin: 18px 0;" />
-
-              <div class="form-label">จัดการภาพแบนเนอร์หน้าพอร์ทัลผู้เช่า</div>
-              <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-                <input type="url" id="newBannerUrl" class="form-control" placeholder="วางลิงก์รูปภาพแบนเนอร์ (https://...)" />
-                <button type="button" class="btn btn-outline" onclick="addBannerImage()">เพิ่มภาพ</button>
-              </div>
-              <div class="banner-list" id="adminBannerList"></div>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">บันทึกการตั้งค่าระบบทั้งหมด</button>
-        </form>
-      </div>
-
-      <!-- Phase 3: Execute (Meter Reading, Billing & Slip Queue) -->
-      <div id="phaseExecute" class="tab-panel">
-        <div class="grid-2">
-          <!-- Meter Reading & Auto Billing -->
-          <div class="card">
-            <div class="card-header">
-              <span class="card-title">บันทึกมิเตอร์และออกใบแจ้งหนี้</span>
-            </div>
-            <div id="meterAlert" class="alert-box alert-danger hidden"></div>
-            <form onsubmit="createInvoiceFromMeter(event)">
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label" for="execRoomSelect">เลือกห้องพัก</label>
-                  <select id="execRoomSelect" class="form-control" onchange="updateMeterPreview()" required></select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="execBillingMonth">รอบบิลประจำเดือน</label>
-                  <input type="month" id="execBillingMonth" class="form-control" required onchange="updateMeterPreview()" />
-                </div>
-              </div>
-
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label" id="lblPrevWater">มิเตอร์น้ำครั้งใหม่ (ครั้งก่อน: 0)</label>
-                  <input type="number" step="0.01" id="execWaterCurr" class="form-control" required oninput="updateMeterPreview()" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" id="lblPrevElectric">มิเตอร์ไฟครั้งใหม่ (ครั้งก่อน: 0)</label>
-                  <input type="number" step="0.01" id="execElectricCurr" class="form-control" required oninput="updateMeterPreview()" />
-                </div>
-              </div>
-
-              <div class="preview-panel" id="meterPreviewBox"></div>
-
-              <button type="submit" id="btnIssueBill" class="btn btn-primary" style="width: 100%; margin-top: 16px;">ออกใบแจ้งหนี้และอัปเดตมิเตอร์</button>
-            </form>
-          </div>
-
-          <!-- Slip Verification Queue -->
-          <div class="card">
-            <div class="card-header">
-              <span class="card-title">รายการสลิปรอตรวจสอบ</span>
-              <span class="badge badge-pending" id="slipQueueCount">0 รายการ</span>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>เลขที่บิล</th>
-                    <th>ห้อง</th>
-                    <th class="text-right">ยอดชำระ</th>
-                    <th class="text-center">ตรวจสอบ API</th>
-                    <th class="text-center">ดำเนินการ</th>
-                  </tr>
-                </thead>
-                <tbody id="slipQueueBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Phase 4: Monitor (KPIs, Bills Table, CSV Export & Audit Logs) -->
-      <div id="phaseMonitor" class="tab-panel">
-        <div class="grid-4">
-          <div class="kpi-card">
-            <div class="kpi-label">ยอดออกบิลทั้งหมด</div>
-            <div class="kpi-value" id="kpiTotalBilled">0.00</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">ยอดชำระแล้ว</div>
-            <div class="kpi-value" id="kpiTotalPaid">0.00</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">ยอดค้างชำระและรอตรวจ</div>
-            <div class="kpi-value" id="kpiTotalPending">0.00</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">อัตราการจัดเก็บ</div>
-            <div class="kpi-value" id="kpiCollectionRate">0.0%</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">รายการใบแจ้งหนี้ทั้งหมด</span>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <input type="text" id="filterBillSearch" class="form-control" style="width: 190px;" placeholder="ค้นหาห้อง / เลขที่บิล" oninput="renderMonitorBills()" />
-              <select id="filterBillStatus" class="form-control" style="width: 165px;" onchange="renderMonitorBills()">
-                <option value="ALL">ทุกสถานะ</option>
-                <option value="UNPAID">รอชำระเงิน</option>
-                <option value="SLIP_SUBMITTED">รอตรวจสอบสลิป</option>
-                <option value="PAID">ชำระแล้ว</option>
-                <option value="OVERDUE">เกินกำหนดชำระ</option>
-              </select>
-              <button type="button" class="btn btn-primary" onclick="exportBillsCSV()">ส่งออกรายงาน CSV</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>เลขที่บิล</th>
-                  <th>ห้อง</th>
-                  <th>รอบเดือน</th>
-                  <th class="text-right">ค่าน้ำ</th>
-                  <th class="text-right">ค่าไฟ</th>
-                  <th class="text-right">ค่าปรับ</th>
-                  <th class="text-right">ยอดสุทธิ</th>
-                  <th class="text-center">สถานะ</th>
-                  <th>เลขที่ใบเสร็จ</th>
-                </tr>
-              </thead>
-              <tbody id="monitorBillsBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">ประวัติการทำงานระบบ (100 รายการล่าสุด)</span>
-            <select id="filterLogPhase" class="form-control" style="width: 180px;" onchange="renderAuditLogs()">
-              <option value="ALL">ทุกขั้นตอน BPM</option>
-              <option value="DESIGN">DESIGN</option>
-              <option value="MODEL">MODEL</option>
-              <option value="EXECUTE">EXECUTE</option>
-              <option value="MONITOR">MONITOR</option>
-              <option value="OPTIMIZE">OPTIMIZE</option>
-            </select>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>วัน-เวลา</th>
-                  <th>ขั้นตอน</th>
-                  <th>กิจกรรม</th>
-                  <th>รายละเอียด</th>
-                  <th>ผู้ดำเนินการ</th>
-                </tr>
-              </thead>
-              <tbody id="auditLogsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Phase 5: Optimize (RPA Batch Audit & Resource Analytics) -->
-      <div id="phaseOptimize" class="tab-panel">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">ประมวลผล RPA Batch Audit</span>
-            <button type="button" class="btn btn-primary" onclick="runRpaBatchAudit()">สั่งรัน RPA Batch Audit</button>
-          </div>
-          <div id="rpaResultBox" class="alert-box">พร้อมตรวจสอบบิลค้างชำระที่เกินกำหนดและคำนวณค่าปรับอัตโนมัติ</div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <span class="card-title">สรุปปริมาณการใช้ทรัพยากรสะสมและจัดอันดับ</span>
-            </div>
-            <div class="grid-2" style="margin-bottom: 16px;">
-              <div class="preview-panel">
-                <div class="kpi-label">ปริมาณใช้น้ำประปาสะสม</div>
-                <div class="kpi-value" id="optTotalWater">0.00 หน่วย</div>
-              </div>
-              <div class="preview-panel">
-                <div class="kpi-label">ปริมาณใช้ไฟฟ้าสะสม</div>
-                <div class="kpi-value" id="optTotalElectric">0.00 หน่วย</div>
+                <label class="form-label" for="cfgWaterMin">ค่าน้ำขั้นต่ำ (บาท)</label>
+                <input type="number" step="0.01" id="cfgWaterMin" class="form-control" required />
               </div>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>อันดับ</th>
-                    <th>ห้องพัก</th>
-                    <th class="text-right">หน่วยน้ำสะสม</th>
-                    <th class="text-right">หน่วยไฟสะสม</th>
-                  </tr>
-                </thead>
-                <tbody id="optRankingBody"></tbody>
-              </table>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="cfgElecRate">ค่าไฟฟ้า (บาท/หน่วย)</label>
+                <input type="number" step="0.01" id="cfgElecRate" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cfgDueDay">วันที่ครบกำหนดชำระของเดือน</label>
+                <input type="number" min="1" max="31" id="cfgDueDay" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfgLateFee">ค่าปรับชำระล่าช้า (บาท/วัน)</label>
+              <input type="number" step="0.01" id="cfgLateFee" class="form-control" required />
             </div>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <span class="card-title">ข้อเสนอแนะเชิงวิเคราะห์อัตโนมัติ</span>
+              <span class="card-title">เชื่อมต่อ API และระบบอัตโนมัติ</span>
             </div>
-            <div id="optAdvisoryList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfgGeminiKey">Google AI Studio API Key (สำหรับแชตบอทผู้เช่า)</label>
+              <input type="text" id="cfgGeminiKey" class="form-control" placeholder="AIzaSy..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfgSlipEndpoint">Slip Verification API Endpoint (URL)</label>
+              <input type="text" id="cfgSlipEndpoint" class="form-control" placeholder="https://api.slipok.com/api/line/apikey/..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cfgSlipKey">Slip Verification API Key</label>
+              <input type="text" id="cfgSlipKey" class="form-control" placeholder="ระบุคีย์ตรวจสลิป" />
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfgAutoOverdue" />
+              <span>ปรับสถานะบิลเป็นเกินกำหนดชำระอัตโนมัติเมื่อเลยกำหนด</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="cfgAutoReceipt" />
+              <span>อนุมัติใบเสร็จอัตโนมัติเมื่อยอดตรวจสลิปตรงกับยอดบิล</span>
+            </label>
+
+            <button type="submit" id="saveSettingsBtn" class="btn btn-primary" style="width: 100%; margin-top: 12px;">บันทึกการตั้งค่าทั้งหมดลงฐานข้อมูล</button>
           </div>
         </div>
+      </form>
+    </div>
+
+    <!-- Tab 6: BPM Logs -->
+    <div id="tabLogs" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">บันทึกประวัติการทำงานในระบบ (Audit Logs)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>วัน-เวลา</th>
+                <th>รายการดำเนินการ</th>
+                <th>รายละเอียด</th>
+              </tr>
+            </thead>
+            <tbody id="bpmLogsBody"></tbody>
+          </table>
+        </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <!-- Slip Inspection Modal -->
   <div id="slipModal" class="modal-backdrop" onclick="if(event.target===this) closeSlipModal()">
     <div class="modal-card">
-      <div class="card-header">
-        <span class="card-title" id="slipModalTitle">ตรวจสอบหลักฐานการโอนเงิน</span>
-        <button type="button" class="btn btn-outline" style="padding: 4px 10px;" onclick="closeSlipModal()">ปิด</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-size: 1.15rem; font-weight: 700;" id="slipModalTitle">ตรวจสอบหลักฐานการโอนเงิน</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSlipModal()">ปิด</button>
       </div>
-      <div id="slipModalMeta" style="margin-bottom: 12px; font-size: 0.9rem;"></div>
-      <div style="text-align: center; background: var(--bg-page); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 16px;">
-        <img id="slipModalImage" src="" alt="หลักฐานการโอนเงิน" style="max-width: 100%; max-height: 380px; border-radius: 6px;" />
+      <div style="text-align: center; background: #000000; border-radius: 16px; padding: 12px; margin-bottom: 16px;">
+        <img id="slipModalImg" src="" alt="หลักฐานสลิป" style="max-width: 100%; max-height: 420px; border-radius: 10px;" />
       </div>
+      <div id="slipVerifySummary" class="alert-box" style="font-size: 0.85rem;"></div>
       <div class="form-group">
-        <label class="form-label" for="slipRejectReason">เหตุผลกรณีปฏิเสธสลิป</label>
-        <input type="text" id="slipRejectReason" class="form-control" placeholder="ระบุเหตุผลหากต้องการปฏิเสธรายการ" />
+        <label class="form-label" for="slipRejectReasonInput">เหตุผลกรณีปฏิเสธสลิป (ระบุเฉพาะเมื่อต้องการปฏิเสธ)</label>
+        <input type="text" id="slipRejectReasonInput" class="form-control" placeholder="เช่น ยอดโอนไม่ครบ หรือภาพสลิปไม่ชัดเจน" />
       </div>
-      <div style="display: flex; gap: 10px; justify-content: flex-end;">
-        <button type="button" class="btn btn-danger" onclick="processSlipDecision(false)">ปฏิเสธสลิป</button>
-        <button type="button" class="btn btn-primary" onclick="processSlipDecision(true)">อนุมัติและออกใบเสร็จ</button>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+        <button type="button" class="btn btn-danger" onclick="rejectSlipAction()">ปฏิเสธหลักฐาน</button>
+        <button type="button" class="btn btn-accent" onclick="approveSlipAction()">อนุมัติและออกใบเสร็จรับเงิน</button>
       </div>
     </div>
   </div>
 
-  <div id="toastBox" class="toast"></div>
+  <div id="toastBanner" class="toast-banner hidden"></div>
 
   <script>
     const SUPABASE_URL = "https://lfnsgchkihyopkvmcqym.supabase.co/rest/v1/";
     const SUPABASE_ANON_KEY = "sb_publishable_hzqHHT8MucM1jefIT5DCug_-GwU9Dt2";
+    const SUPABASE_BASE_URL = SUPABASE_URL.replace(/\/rest\/v1\/?$/, "");
     const LOCAL_DB_KEY = "voltflow_dual_sync_db_v1";
 
     let db = {
@@ -999,15 +1140,18 @@
         gemini_api_key: "",
         slip_api_endpoint: "",
         slip_api_key: "",
-        banner_images: []
+        banner_images: [
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=80",
+          "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=80"
+        ]
       },
       bpm_logs: [],
       maintenance_requests: []
     };
 
-    let inspectingBillId = null;
+    let activeSlipBillId = null;
 
-    // Theme
+    // Theme Management
     function applyTheme(mode) {
       let effective = mode;
       if (mode === "system") {
@@ -1025,14 +1169,36 @@
     }
 
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-      if ((localStorage.getItem("voltflow_theme") || "system") === "system") applyTheme("system");
+      if ((localStorage.getItem("voltflow_theme") || "dark") === "system") applyTheme("system");
     });
 
-    // Dual-Mode Storage Engine
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 3600);
+    }
+
+    function setCloudStatus(isOnline) {
+      const badge = document.getElementById("cloudSyncStatus");
+      if (isOnline) {
+        badge.textContent = "SUPABASE CLOUD: SYNCED";
+        badge.classList.add("online");
+      } else {
+        badge.textContent = "LOCAL CACHE MODE";
+        badge.classList.remove("online");
+      }
+    }
+
+    // Supabase Database Engine (Cloud First + Auto Schema Column Fallback)
     function loadLocalCache() {
       try {
         const raw = localStorage.getItem(LOCAL_DB_KEY);
-        if (raw) db = { ...db, ...JSON.parse(raw) };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          db = { ...db, ...parsed };
+        }
       } catch (e) {}
     }
 
@@ -1050,68 +1216,121 @@
         ...(options.headers || {})
       };
       const res = await fetch(`${SUPABASE_URL}${path}`, { ...options, headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}: ${text}`);
+        err.status = res.status;
+        err.body = text;
+        throw err;
+      }
       return text ? JSON.parse(text) : null;
+    }
+
+    async function sbUpsert(table, rowObj) {
+      const cleanPayload = { ...rowObj };
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const res = await sbFetch(table, {
+            method: "POST",
+            headers: { "Prefer": "resolution=merge-duplicates,return=representation" },
+            body: JSON.stringify(cleanPayload)
+          });
+          setCloudStatus(true);
+          return Array.isArray(res) ? res[0] : res;
+        } catch (err) {
+          const match = String(err.body || "").match(/Could not find the '([^']+)' column/);
+          if (match && match[1] && Object.prototype.hasOwnProperty.call(cleanPayload, match[1])) {
+            delete cleanPayload[match[1]];
+            continue;
+          }
+          setCloudStatus(false);
+          throw err;
+        }
+      }
+    }
+
+    async function sbPatch(table, filterQuery, updatesObj) {
+      const cleanPayload = { ...updatesObj };
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const res = await sbFetch(`${table}?${filterQuery}`, {
+            method: "PATCH",
+            headers: { "Prefer": "return=representation" },
+            body: JSON.stringify(cleanPayload)
+          });
+          setCloudStatus(true);
+          return Array.isArray(res) ? res[0] : res;
+        } catch (err) {
+          const match = String(err.body || "").match(/Could not find the '([^']+)' column/);
+          if (match && match[1] && Object.prototype.hasOwnProperty.call(cleanPayload, match[1])) {
+            delete cleanPayload[match[1]];
+            continue;
+          }
+          setCloudStatus(false);
+          throw err;
+        }
+      }
     }
 
     async function syncAllData(manual = false) {
       loadLocalCache();
       try {
-        const [rooms, bills, rules, logs, maint] = await Promise.all([
+        const [rooms, bills, rules, maint, logs] = await Promise.all([
           sbFetch("rooms?select=*&order=id.asc"),
           sbFetch("bills?select=*&order=billing_month.desc,created_at.desc"),
           sbFetch("workflow_rules?select=*&id=eq.1"),
-          sbFetch("bpm_logs?select=*&order=created_at.desc&limit=100"),
-          sbFetch("maintenance_requests?select=*&order=created_at.desc")
+          sbFetch("maintenance_requests?select=*&order=created_at.desc"),
+          sbFetch("bpm_logs?select=*&order=created_at.desc&limit=50").catch(() => null)
         ]);
+
         if (Array.isArray(rooms)) db.rooms = rooms;
         if (Array.isArray(bills)) db.bills = bills;
-        if (Array.isArray(rules) && rules.length > 0) db.workflow_rules = { ...db.workflow_rules, ...rules[0] };
-        if (Array.isArray(logs)) db.bpm_logs = logs;
+        if (Array.isArray(rules) && rules.length > 0) {
+          db.workflow_rules = { ...db.workflow_rules, ...rules[0] };
+          if (!Array.isArray(db.workflow_rules.banner_images)) {
+            db.workflow_rules.banner_images = [];
+          }
+        }
         if (Array.isArray(maint)) db.maintenance_requests = maint;
+        if (Array.isArray(logs)) db.bpm_logs = logs;
+
         saveLocalCache();
-        if (manual) showToast("ซิงค์ข้อมูลเรียบร้อยแล้ว");
+        setCloudStatus(true);
+        if (manual) showToast("ซิงก์ข้อมูลล่าสุดจากฐานข้อมูล Supabase เรียบร้อยแล้ว");
       } catch (err) {
-        if (manual) showToast("อัปเดตข้อมูลจากหน่วยความจำภายในเบราว์เซอร์");
+        setCloudStatus(false);
+        if (manual) showToast("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์กลางได้ กำลังแสดงข้อมูลจากแคชในเครื่อง");
       }
-      renderAdminAll();
+      renderAdminDashboard();
     }
 
-    window.addEventListener("storage", (e) => {
-      if (e.key === LOCAL_DB_KEY) {
-        loadLocalCache();
-        renderAdminAll();
-      }
-    });
-
-    async function recordBpmLog(phase, action, detail) {
-      const entry = {
-        phase,
+    async function recordBpmLog(action, detail) {
+      const logEntry = {
+        id: `LOG-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
         action,
         detail,
-        actor: "ADMIN",
         created_at: new Date().toISOString()
       };
-      db.bpm_logs.unshift(entry);
-      if (db.bpm_logs.length > 100) db.bpm_logs.length = 100;
+      db.bpm_logs.unshift(logEntry);
+      if (db.bpm_logs.length > 60) db.bpm_logs.length = 60;
       saveLocalCache();
       try {
-        await sbFetch("bpm_logs", { method: "POST", body: JSON.stringify(entry) });
+        await sbUpsert("bpm_logs", logEntry);
       } catch (e) {}
     }
 
     // Admin Authentication
-    function handleAdminLogin(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
-      const inputPass = document.getElementById("adminPassInput").value;
-      const expectedPass = String(db.workflow_rules.admin_password || "admin1234");
+      const passInput = document.getElementById("adminPassInput").value.trim();
       const errEl = document.getElementById("adminLoginError");
 
-      if (inputPass === expectedPass) {
+      await syncAllData(false);
+      const validPass = String(db.workflow_rules.admin_password || "admin1234");
+      if (passInput === validPass) {
         sessionStorage.setItem("voltflow_admin_auth", "1");
         errEl.classList.add("hidden");
-        showAdminPortal();
+        showAdminDashboard();
       } else {
         errEl.textContent = "รหัสผ่านผู้ดูแลระบบไม่ถูกต้อง";
         errEl.classList.remove("hidden");
@@ -1120,43 +1339,463 @@
 
     function logoutAdmin() {
       sessionStorage.removeItem("voltflow_admin_auth");
-      document.getElementById("adminPortalView").classList.add("hidden");
+      document.getElementById("adminDashboardView").classList.add("hidden");
       document.getElementById("adminLogoutBtn").classList.add("hidden");
       document.getElementById("adminLoginView").classList.remove("hidden");
     }
 
-    function showAdminPortal() {
+    function showAdminDashboard() {
       document.getElementById("adminLoginView").classList.add("hidden");
-      document.getElementById("adminPortalView").classList.remove("hidden");
+      document.getElementById("adminDashboardView").classList.remove("hidden");
       document.getElementById("adminLogoutBtn").classList.remove("hidden");
-      const now = new Date();
-      document.getElementById("execBillingMonth").value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      renderAdminAll();
+      renderAdminDashboard();
     }
 
-    function switchTab(panelId, btn) {
+    function switchAdminTab(tabId, btn) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(panelId).classList.add("active");
+      document.getElementById(tabId).classList.add("active");
       btn.classList.add("active");
     }
 
-    function renderAdminAll() {
-      document.getElementById("adminBrandTitle").textContent = db.workflow_rules.project_name || "VoltFlow";
-      renderRoomsTable();
-      renderAdminMaintenance();
-      populateRulesForm();
-      populateExecuteSelect();
-      renderSlipQueue();
-      renderMonitorDashboard();
-      renderOptimizeAnalytics();
+    // Main Render
+    function renderAdminDashboard() {
+      const projectName = db.workflow_rules.project_name || "VoltFlow";
+      document.getElementById("topProjectName").textContent = projectName;
+      document.getElementById("dashboardProjectTitle").textContent = projectName;
+
+      renderKpisAndSlips();
+      renderBillingTab();
+      renderRoomsTab();
+      renderMaintAdminTab();
+      renderSettingsTab();
+      renderLogsTab();
     }
 
-    // Phase 1: Design (Rooms & Maintenance)
-    function renderRoomsTable() {
+    function getStatusBadge(status) {
+      switch (status) {
+        case "PAID": return `<span class="badge badge-paid">ชำระแล้ว</span>`;
+        case "SLIP_SUBMITTED": return `<span class="badge badge-pending">รอตรวจสอบสลิป</span>`;
+        case "OVERDUE": return `<span class="badge badge-overdue">เกินกำหนดชำระ</span>`;
+        default: return `<span class="badge badge-unpaid">รอชำระเงิน</span>`;
+      }
+    }
+
+    // Tab 1: KPIs & Slips
+    function renderKpisAndSlips() {
+      document.getElementById("kpiTotalRooms").textContent = db.rooms.length;
+      const pendingSlips = db.bills.filter(b => b.status === "SLIP_SUBMITTED");
+      const unpaidBills = db.bills.filter(b => b.status === "UNPAID" || b.status === "OVERDUE");
+      const totalPaid = db.bills
+        .filter(b => b.status === "PAID")
+        .reduce((sum, b) => sum + Number(b.total_amount || 0), 0);
+
+      document.getElementById("kpiPendingSlips").textContent = pendingSlips.length;
+      document.getElementById("kpiUnpaidBills").textContent = unpaidBills.length;
+      document.getElementById("kpiTotalPaid").textContent = formatCurrency(totalPaid);
+
+      const tbody = document.getElementById("pendingSlipsBody");
+      if (!pendingSlips.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center">ไม่มีรายการสลิปที่รอตรวจสอบ</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = pendingSlips.map(b => `
+        <tr>
+          <td>${escapeHtml(b.id)}</td>
+          <td>${escapeHtml(b.room_id)}</td>
+          <td>${escapeHtml(b.billing_month)}</td>
+          <td class="text-right">${formatCurrency(b.total_amount)}</td>
+          <td class="text-center">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openSlipModal('${escapeHtml(b.id)}')">เปิดดูสลิป</button>
+          </td>
+          <td class="text-center">
+            <button type="button" class="btn btn-accent btn-sm" onclick="quickApproveSlip('${escapeHtml(b.id)}')">อนุมัติทันที</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function openSlipModal(billId) {
+      const bill = db.bills.find(b => b.id === billId);
+      if (!bill) return;
+      activeSlipBillId = bill.id;
+      document.getElementById("slipModalTitle").textContent = `หลักฐานการโอนเงิน ห้อง ${bill.room_id} (${bill.billing_month})`;
+      document.getElementById("slipModalImg").src = bill.slip_url || "";
+      document.getElementById("slipRejectReasonInput").value = "";
+      document.getElementById("slipVerifySummary").textContent = bill.slip_verify_data
+        ? `ผลการตรวจสอบอัตโนมัติ: ${JSON.stringify(bill.slip_verify_data)}`
+        : `ยอดเรียกเก็บตามบิล: ${formatCurrency(bill.total_amount)} บาท (รอการตรวจสอบด้วยตนเอง)`;
+      document.getElementById("slipModal").classList.add("open");
+    }
+
+    function closeSlipModal() {
+      activeSlipBillId = null;
+      document.getElementById("slipModal").classList.remove("open");
+    }
+
+    async function quickApproveSlip(billId) {
+      activeSlipBillId = billId;
+      await approveSlipAction();
+    }
+
+    async function approveSlipAction() {
+      if (!activeSlipBillId) return;
+      const bill = db.bills.find(b => b.id === activeSlipBillId);
+      if (!bill) return;
+
+      const receiptNo = `REC-${bill.billing_month.replace("-", "")}-${bill.room_id}`;
+      const updates = {
+        status: "PAID",
+        reject_reason: "",
+        receipt_no: receiptNo,
+        paid_at: new Date().toISOString()
+      };
+
+      try {
+        await sbPatch("bills", `id=eq.${encodeURIComponent(bill.id)}`, updates);
+        Object.assign(bill, updates);
+        saveLocalCache();
+        await recordBpmLog("APPROVE_SLIP", `อนุมัติสลิปบิล ${bill.id} ห้อง ${bill.room_id} เลขที่ใบเสร็จ ${receiptNo}`);
+        closeSlipModal();
+        renderAdminDashboard();
+        showToast(`อนุมัติการชำระเงินห้อง ${bill.room_id} และบันทึกลงฐานข้อมูลแล้ว`);
+      } catch (err) {
+        showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูลลง Supabase กรุณาลองใหม่");
+      }
+    }
+
+    async function rejectSlipAction() {
+      if (!activeSlipBillId) return;
+      const bill = db.bills.find(b => b.id === activeSlipBillId);
+      if (!bill) return;
+
+      const reason = document.getElementById("slipRejectReasonInput").value.trim() || "หลักฐานการโอนเงินไม่ถูกต้อง กรุณาอัปโหลดใหม่";
+      const updates = {
+        status: "UNPAID",
+        reject_reason: reason
+      };
+
+      try {
+        await sbPatch("bills", `id=eq.${encodeURIComponent(bill.id)}`, updates);
+        Object.assign(bill, updates);
+        saveLocalCache();
+        await recordBpmLog("REJECT_SLIP", `ปฏิเสธสลิปบิล ${bill.id} ห้อง ${bill.room_id}: ${reason}`);
+        closeSlipModal();
+        renderAdminDashboard();
+        showToast(`ปฏิเสธสลิปห้อง ${bill.room_id} และแจ้งสถานะกลับไปยังผู้เช่าแล้ว`);
+      } catch (err) {
+        showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูลลง Supabase");
+      }
+    }
+
+    async function runOverdueCheck() {
+      const today = new Date().toISOString().slice(0, 10);
+      const targets = db.bills.filter(b => b.status === "UNPAID" && b.due_date && b.due_date < today);
+      if (!targets.length) {
+        showToast("ไม่พบบิลที่เลยกำหนดชำระ");
+        return;
+      }
+      for (const b of targets) {
+        try {
+          await sbPatch("bills", `id=eq.${encodeURIComponent(b.id)}`, { status: "OVERDUE" });
+          b.status = "OVERDUE";
+        } catch (e) {}
+      }
+      saveLocalCache();
+      await recordBpmLog("AUTO_OVERDUE", `ปรับสถานะเกินกำหนดจำนวน ${targets.length} รายการ`);
+      renderAdminDashboard();
+      showToast(`ปรับสถานะบิลเกินกำหนดชำระ ${targets.length} รายการเรียบร้อยแล้ว`);
+    }
+
+    // Tab 2: Billing
+    function renderBillingTab() {
+      const select = document.getElementById("billRoomSelect");
+      const prevVal = select.value;
+      select.innerHTML = db.rooms.length
+        ? db.rooms.map(r => `<option value="${escapeHtml(r.id)}">ห้อง ${escapeHtml(r.id)} (${escapeHtml(r.building)}) - ${escapeHtml(r.tenant_name || "ว่าง")}</option>`).join("")
+        : `<option value="">ยังไม่มีห้องพักในระบบ</option>`;
+      if (prevVal && db.rooms.some(r => r.id === prevVal)) {
+        select.value = prevVal;
+      }
+
+      const monthInput = document.getElementById("billMonthInput");
+      if (!monthInput.value) {
+        const now = new Date();
+        monthInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      }
+
+      const dueInput = document.getElementById("billDueDate");
+      if (!dueInput.value && monthInput.value) {
+        const day = String(db.workflow_rules.due_day || 5).padStart(2, "0");
+        dueInput.value = `${monthInput.value}-${day}`;
+      }
+
+      if (db.rooms.length && !document.getElementById("billWaterCurr").value) {
+        onSelectBillRoom();
+      }
+      renderAllBillsTable();
+    }
+
+    function onSelectBillRoom() {
+      const roomId = document.getElementById("billRoomSelect").value;
+      const room = db.rooms.find(r => r.id === roomId);
+      if (!room) return;
+      document.getElementById("billWaterPrev").value = Number(room.water_prev || 0);
+      document.getElementById("billWaterCurr").value = Number(room.water_prev || 0);
+      document.getElementById("billElecPrev").value = Number(room.electric_prev || 0);
+      document.getElementById("billElecCurr").value = Number(room.electric_prev || 0);
+      recalcBillPreview();
+    }
+
+    function recalcBillPreview() {
+      const roomId = document.getElementById("billRoomSelect").value;
+      const room = db.rooms.find(r => r.id === roomId);
+      if (!room) return;
+
+      const wPrev = Number(document.getElementById("billWaterPrev").value || 0);
+      const wCurr = Number(document.getElementById("billWaterCurr").value || 0);
+      const ePrev = Number(document.getElementById("billElecPrev").value || 0);
+      const eCurr = Number(document.getElementById("billElecCurr").value || 0);
+      const lateFee = Number(document.getElementById("billLateFee").value || 0);
+
+      const wUnits = Math.max(0, wCurr - wPrev);
+      const eUnits = Math.max(0, eCurr - ePrev);
+
+      const wRate = Number(db.workflow_rules.water_rate || 0);
+      const wMin = Number(db.workflow_rules.water_min_charge || 0);
+      const eRate = Number(db.workflow_rules.electric_rate || 0);
+
+      const rawWater = wUnits * wRate;
+      const waterAmt = wUnits > 0 ? Math.max(rawWater, wMin) : wMin;
+      const elecAmt = eUnits * eRate;
+      const total = Number(room.rent_amount || 0) + Number(room.common_fee || 0) + waterAmt + elecAmt + lateFee;
+
+      document.getElementById("billCalcPreview").textContent =
+        `สรุปยอดคำนวณ: ค่าน้ำ ${formatCurrency(waterAmt)} บาท (${wUnits} หน่วย) | ค่าไฟ ${formatCurrency(elecAmt)} บาท (${eUnits} หน่วย) | รวมสุทธิ ${formatCurrency(total)} บาท`;
+    }
+
+    async function createOrUpdateBill(e) {
+      e.preventDefault();
+      const roomId = document.getElementById("billRoomSelect").value;
+      const room = db.rooms.find(r => r.id === roomId);
+      if (!room) {
+        showToast("กรุณาเพิ่มข้อมูลห้องพักก่อนออกใบแจ้งหนี้");
+        return;
+      }
+
+      const billingMonth = document.getElementById("billMonthInput").value;
+      const wPrev = Number(document.getElementById("billWaterPrev").value || 0);
+      const wCurr = Number(document.getElementById("billWaterCurr").value || 0);
+      const ePrev = Number(document.getElementById("billElecPrev").value || 0);
+      const eCurr = Number(document.getElementById("billElecCurr").value || 0);
+      const dueDate = document.getElementById("billDueDate").value;
+      const lateFee = Number(document.getElementById("billLateFee").value || 0);
+
+      if (wCurr < wPrev || eCurr < ePrev) {
+        showToast("เลขมิเตอร์ครั้งนี้ต้องไม่น้อยกว่าเลขมิเตอร์ครั้งก่อน");
+        return;
+      }
+
+      const wUnits = Number((wCurr - wPrev).toFixed(2));
+      const eUnits = Number((eCurr - ePrev).toFixed(2));
+      const wRate = Number(db.workflow_rules.water_rate || 0);
+      const wMin = Number(db.workflow_rules.water_min_charge || 0);
+      const eRate = Number(db.workflow_rules.electric_rate || 0);
+
+      const waterAmount = Number((wUnits > 0 ? Math.max(wUnits * wRate, wMin) : wMin).toFixed(2));
+      const electricAmount = Number((eUnits * eRate).toFixed(2));
+      const rentAmount = Number(room.rent_amount || 0);
+      const commonFee = Number(room.common_fee || 0);
+      const totalAmount = Number((rentAmount + commonFee + waterAmount + electricAmount + lateFee).toFixed(2));
+
+      const billId = `BILL-${billingMonth.replace("-", "")}-${room.id}`;
+      const existing = db.bills.find(b => b.id === billId);
+
+      const billRecord = {
+        id: billId,
+        room_id: room.id,
+        billing_month: billingMonth,
+        rent_amount: rentAmount,
+        common_fee: commonFee,
+        water_prev: wPrev,
+        water_curr: wCurr,
+        water_units: wUnits,
+        water_amount: waterAmount,
+        electric_prev: ePrev,
+        electric_curr: eCurr,
+        electric_units: eUnits,
+        electric_amount: electricAmount,
+        late_fee: lateFee,
+        total_amount: totalAmount,
+        due_date: dueDate,
+        status: existing ? existing.status : "UNPAID",
+        slip_url: existing ? existing.slip_url : "",
+        slip_verify_data: existing ? existing.slip_verify_data : null,
+        reject_reason: existing ? existing.reject_reason : "",
+        receipt_no: existing ? existing.receipt_no : "",
+        paid_at: existing ? existing.paid_at : null,
+        created_at: existing ? existing.created_at : new Date().toISOString()
+      };
+
+      const btn = document.getElementById("saveBillBtn");
+      btn.disabled = true;
+      try {
+        await sbUpsert("bills", billRecord);
+        await sbPatch("rooms", `id=eq.${encodeURIComponent(room.id)}`, {
+          water_prev: wCurr,
+          electric_prev: eCurr
+        });
+
+        const idx = db.bills.findIndex(b => b.id === billId);
+        if (idx !== -1) db.bills[idx] = billRecord;
+        else db.bills.unshift(billRecord);
+
+        room.water_prev = wCurr;
+        room.electric_prev = eCurr;
+        saveLocalCache();
+
+        await recordBpmLog("ISSUE_BILL", `บันทึกใบแจ้งหนี้ ${billId} ห้อง ${room.id} ยอดสุทธิ ${formatCurrency(totalAmount)} บาท`);
+        renderAdminDashboard();
+        showToast(`บันทึกใบแจ้งหนี้ ${billId} ลงฐานข้อมูล Supabase เรียบร้อยแล้ว`);
+      } catch (err) {
+        showToast("เกิดข้อผิดพลาดในการบันทึกใบแจ้งหนี้ลงฐานข้อมูล");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderAllBillsTable() {
+      const filter = document.getElementById("billFilterStatus").value;
+      const list = filter === "ALL" ? db.bills : db.bills.filter(b => b.status === filter);
+      const tbody = document.getElementById("allBillsBody");
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center">ไม่พบรายการใบแจ้งหนี้</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(b => `
+        <tr>
+          <td>${escapeHtml(b.id)}</td>
+          <td>${escapeHtml(b.room_id)}</td>
+          <td>${escapeHtml(b.billing_month)}</td>
+          <td class="text-right">${formatCurrency(b.total_amount)}</td>
+          <td class="text-center">${getStatusBadge(b.status)}</td>
+          <td class="text-center" style="white-space: nowrap;">
+            ${b.status !== "PAID"
+              ? `<button type="button" class="btn btn-outline btn-sm" onclick="quickApproveSlip('${escapeHtml(b.id)}')">รับชำระ</button>`
+              : ""}
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteBill('${escapeHtml(b.id)}')">ลบ</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function deleteBill(billId) {
+      if (!confirm(`ยืนยันการลบใบแจ้งหนี้ ${billId} ออกจากฐานข้อมูล`)) return;
+      try {
+        await sbFetch(`bills?id=eq.${encodeURIComponent(billId)}`, { method: "DELETE" });
+        db.bills = db.bills.filter(b => b.id !== billId);
+        saveLocalCache();
+        await recordBpmLog("DELETE_BILL", `ลบใบแจ้งหนี้ ${billId}`);
+        renderAdminDashboard();
+        showToast(`ลบใบแจ้งหนี้ ${billId} ออกจากฐานข้อมูลแล้ว`);
+      } catch (err) {
+        showToast("ไม่สามารถลบใบแจ้งหนี้ได้");
+      }
+    }
+
+    // Tab 3: Rooms Management
+    function editRoom(roomId) {
+      const room = db.rooms.find(r => r.id === roomId);
+      if (!room) return;
+      document.getElementById("roomIdInput").value = room.id;
+      document.getElementById("roomBuildingInput").value = room.building || "";
+      document.getElementById("roomTenantInput").value = room.tenant_name || "";
+      document.getElementById("roomPinInput").value = room.pin || "";
+      document.getElementById("roomRentInput").value = Number(room.rent_amount || 0);
+      document.getElementById("roomCommonInput").value = Number(room.common_fee || 0);
+      document.getElementById("roomWaterPrevInput").value = Number(room.water_prev || 0);
+      document.getElementById("roomElecPrevInput").value = Number(room.electric_prev || 0);
+      document.getElementById("roomFormTitle").textContent = `แก้ไขข้อมูลห้อง ${room.id}`;
+    }
+
+    function resetRoomForm() {
+      document.getElementById("roomIdInput").value = "";
+      document.getElementById("roomBuildingInput").value = "";
+      document.getElementById("roomTenantInput").value = "";
+      document.getElementById("roomPinInput").value = "";
+      document.getElementById("roomRentInput").value = "4000";
+      document.getElementById("roomCommonInput").value = "300";
+      document.getElementById("roomWaterPrevInput").value = "0";
+      document.getElementById("roomElecPrevInput").value = "0";
+      document.getElementById("roomFormTitle").textContent = "เพิ่ม / แก้ไขข้อมูลห้องพัก";
+    }
+
+    async function saveRoomData(e) {
+      e.preventDefault();
+      const roomObj = {
+        id: document.getElementById("roomIdInput").value.trim(),
+        building: document.getElementById("roomBuildingInput").value.trim(),
+        tenant_name: document.getElementById("roomTenantInput").value.trim(),
+        pin: document.getElementById("roomPinInput").value.trim(),
+        rent_amount: Number(document.getElementById("roomRentInput").value || 0),
+        common_fee: Number(document.getElementById("roomCommonInput").value || 0),
+        water_prev: Number(document.getElementById("roomWaterPrevInput").value || 0),
+        electric_prev: Number(document.getElementById("roomElecPrevInput").value || 0)
+      };
+
+      const btn = document.getElementById("saveRoomBtn");
+      btn.disabled = true;
+      try {
+        await sbUpsert("rooms", roomObj);
+        const idx = db.rooms.findIndex(r => r.id === roomObj.id);
+        if (idx !== -1) db.rooms[idx] = roomObj;
+        else db.rooms.push(roomObj);
+        db.rooms.sort((a, b) => a.id.localeCompare(b.id));
+        saveLocalCache();
+        await recordBpmLog("SAVE_ROOM", `บันทึกข้อมูลห้องพัก ${roomObj.id} (${roomObj.tenant_name || "ว่าง"})`);
+        resetRoomForm();
+        renderAdminDashboard();
+        showToast(`บันทึกข้อมูลห้อง ${roomObj.id} ลงฐานข้อมูล Supabase เรียบร้อยแล้ว`);
+      } catch (err) {
+        showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูลห้องพักลงฐานข้อมูล");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteRoom(roomId) {
+      if (!confirm(`ยืนยันการลบห้องพัก ${roomId} ออกจากฐานข้อมูล`)) return;
+      try {
+        await sbFetch(`rooms?id=eq.${encodeURIComponent(roomId)}`, { method: "DELETE" });
+        db.rooms = db.rooms.filter(r => r.id !== roomId);
+        saveLocalCache();
+        await recordBpmLog("DELETE_ROOM", `ลบข้อมูลห้องพัก ${roomId}`);
+        renderAdminDashboard();
+        showToast(`ลบห้องพัก ${roomId} ออกจากฐานข้อมูลแล้ว`);
+      } catch (err) {
+        showToast("ไม่สามารถลบข้อมูลห้องพักได้");
+      }
+    }
+
+    function copyMagicLink(roomId, pin) {
+      const base = window.location.href.replace(/admin\.html.*$/i, "tenant.html");
+      const url = `${base}?room=${encodeURIComponent(roomId)}&pin=${encodeURIComponent(pin)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast(`คัดลอกลิงก์เข้าใช้งานสำหรับห้อง ${roomId} เรียบร้อยแล้ว`);
+        }).catch(() => prompt("คัดลอกลิงก์ด้านล่างสำหรับผู้เช่า:", url));
+      } else {
+        prompt("คัดลอกลิงก์ด้านล่างสำหรับผู้เช่า:", url);
+      }
+    }
+
+    function renderRoomsTab() {
       const tbody = document.getElementById("roomsTableBody");
       if (!db.rooms.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="text-center">ยังไม่มีข้อมูลห้องพัก</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center">ยังไม่มีข้อมูลห้องพัก กรุณาเพิ่มห้องพักทางด้านซ้าย</td></tr>`;
         return;
       }
 
@@ -1166,627 +1805,315 @@
           <td>${escapeHtml(r.building)}</td>
           <td>${escapeHtml(r.tenant_name || "-")}</td>
           <td>${escapeHtml(r.pin)}</td>
-          <td class="text-right">${formatCurrency(Number(r.rent_amount) + Number(r.common_fee))}</td>
-          <td class="text-right">${Number(r.water_meter).toFixed(2)}</td>
-          <td class="text-right">${Number(r.electric_meter).toFixed(2)}</td>
-          <td class="text-center">
-            <span class="badge ${r.status === 'OCCUPIED' ? 'badge-paid' : 'badge-unpaid'}">${r.status}</span>
-          </td>
+          <td class="text-right">${formatCurrency(Number(r.rent_amount || 0) + Number(r.common_fee || 0))}</td>
           <td class="text-center" style="white-space: nowrap;">
-            <button type="button" class="btn btn-outline" style="padding: 4px 8px; font-size: 0.78rem;" onclick="editRoom('${escapeHtml(r.id)}')">แก้ไข</button>
-            <button type="button" class="btn btn-primary" style="padding: 4px 8px; font-size: 0.78rem;" onclick="copyMagicLink('${escapeHtml(r.id)}', '${escapeHtml(r.pin)}')">คัดลอก Magic Link</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyMagicLink('${escapeHtml(r.id)}', '${escapeHtml(r.pin)}')">คัดลอกลิงก์</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editRoom('${escapeHtml(r.id)}')">แก้ไข</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteRoom('${escapeHtml(r.id)}')">ลบ</button>
           </td>
         </tr>
       `).join("");
     }
 
-    function editRoom(roomId) {
-      const r = db.rooms.find(item => item.id === roomId);
-      if (!r) return;
-      document.getElementById("rmId").value = r.id;
-      document.getElementById("rmBuilding").value = r.building;
-      document.getElementById("rmTenantName").value = r.tenant_name || "";
-      document.getElementById("rmStatus").value = r.status;
-      document.getElementById("rmEmail").value = r.tenant_email || "";
-      document.getElementById("rmPhone").value = r.tenant_phone || "";
-      document.getElementById("rmPin").value = r.pin;
-      document.getElementById("rmRent").value = r.rent_amount;
-      document.getElementById("rmCommon").value = r.common_fee;
-      document.getElementById("rmWater").value = r.water_meter;
-      document.getElementById("rmElectric").value = r.electric_meter;
-    }
-
-    function resetRoomForm() {
-      document.getElementById("rmId").value = "";
-      document.getElementById("rmTenantName").value = "";
-      document.getElementById("rmEmail").value = "";
-      document.getElementById("rmPhone").value = "";
-      document.getElementById("rmPin").value = "1234";
-    }
-
-    async function upsertRoom(e) {
-      e.preventDefault();
-      const roomObj = {
-        id: document.getElementById("rmId").value.trim(),
-        building: document.getElementById("rmBuilding").value.trim(),
-        tenant_name: document.getElementById("rmTenantName").value.trim(),
-        status: document.getElementById("rmStatus").value,
-        tenant_email: document.getElementById("rmEmail").value.trim(),
-        tenant_phone: document.getElementById("rmPhone").value.trim(),
-        pin: document.getElementById("rmPin").value.trim(),
-        rent_amount: Number(document.getElementById("rmRent").value),
-        common_fee: Number(document.getElementById("rmCommon").value),
-        water_meter: Number(document.getElementById("rmWater").value),
-        electric_meter: Number(document.getElementById("rmElectric").value),
-        updated_at: new Date().toISOString()
-      };
-
-      const idx = db.rooms.findIndex(r => r.id === roomObj.id);
-      if (idx !== -1) db.rooms[idx] = roomObj;
-      else db.rooms.push(roomObj);
-      saveLocalCache();
-
-      try {
-        await sbFetch("rooms?on_conflict=id", {
-          method: "POST",
-          headers: { "Prefer": "resolution=merge-duplicates" },
-          body: JSON.stringify(roomObj)
-        });
-      } catch (err) {}
-
-      await recordBpmLog("DESIGN", "บันทึกข้อมูลห้องพัก", `อัปเดตข้อมูลห้อง ${roomObj.id} (${roomObj.status})`);
-      renderAdminAll();
-      showToast(`บันทึกข้อมูลห้อง ${roomObj.id} เรียบร้อยแล้ว`);
-    }
-
-    function copyMagicLink(roomId, pin) {
-      const baseDir = window.location.href.substring(0, window.location.href.lastIndexOf("/") + 1);
-      const magicUrl = `${baseDir}tenant.html?room=${encodeURIComponent(roomId)}&pin=${encodeURIComponent(pin)}`;
-      navigator.clipboard.writeText(magicUrl).then(() => {
-        showToast(`คัดลอก Magic Link ห้อง ${roomId} เรียบร้อยแล้ว`);
-      }).catch(() => {
-        prompt("คัดลอกลิงก์เข้าสู่ระบบผู้เช่า:", magicUrl);
-      });
-    }
-
-    function renderAdminMaintenance() {
+    // Tab 4: Maintenance Requests Admin
+    function renderMaintAdminTab() {
       const tbody = document.getElementById("adminMaintBody");
       if (!db.maintenance_requests.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center">ไม่มีคำร้องแจ้งซ่อม</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center">ไม่มีรายการคำร้องแจ้งซ่อม</td></tr>`;
         return;
       }
 
       tbody.innerHTML = db.maintenance_requests.map(m => `
         <tr>
-          <td><strong>${escapeHtml(m.room_id)}</strong></td>
+          <td>${escapeHtml(m.id)}</td>
+          <td>${escapeHtml(m.room_id)}</td>
+          <td>${(m.created_at || "").slice(0, 10)}</td>
           <td>${escapeHtml(m.category)}</td>
           <td>${escapeHtml(m.description)}</td>
           <td>
-            <select class="form-control" style="padding: 4px 6px; font-size: 0.8rem;" onchange="updateMaintenanceStatus('${escapeHtml(m.id)}', this.value)">
-              <option value="PENDING" ${m.status === 'PENDING' ? 'selected' : ''}>รอดำเนินการ</option>
-              <option value="IN_PROGRESS" ${m.status === 'IN_PROGRESS' ? 'selected' : ''}>กำลังดำเนินการ</option>
-              <option value="COMPLETED" ${m.status === 'COMPLETED' ? 'selected' : ''}>เสร็จสิ้น</option>
+            <select id="maintStatus_${escapeHtml(m.id)}" class="form-control" style="margin-bottom: 6px; padding: 6px 10px;">
+              <option value="PENDING" ${m.status === "PENDING" ? "selected" : ""}>รอดำเนินการ</option>
+              <option value="IN_PROGRESS" ${m.status === "IN_PROGRESS" ? "selected" : ""}>กำลังดำเนินการ</option>
+              <option value="COMPLETED" ${m.status === "COMPLETED" ? "selected" : ""}>เสร็จสิ้น</option>
             </select>
+            <input type="text" id="maintNote_${escapeHtml(m.id)}" class="form-control" style="padding: 6px 10px;" value="${escapeHtml(m.admin_note || "")}" placeholder="หมายเหตุถึงผู้เช่า" />
           </td>
-          <td>
-            <button type="button" class="btn btn-outline" style="padding: 4px 8px; font-size: 0.78rem;" onclick="promptMaintNote('${escapeHtml(m.id)}')">หมายเหตุ</button>
+          <td class="text-center">
+            <button type="button" class="btn btn-primary btn-sm" onclick="updateMaintenanceItem('${escapeHtml(m.id)}')">บันทึก</button>
           </td>
         </tr>
       `).join("");
     }
 
-    async function updateMaintenanceStatus(id, status) {
-      const item = db.maintenance_requests.find(m => m.id === id);
-      if (!item) return;
-      item.status = status;
-      saveLocalCache();
+    async function updateMaintenanceItem(reqId) {
+      const req = db.maintenance_requests.find(m => m.id === reqId);
+      if (!req) return;
+      const newStatus = document.getElementById(`maintStatus_${reqId}`).value;
+      const newNote = document.getElementById(`maintNote_${reqId}`).value.trim();
+
       try {
-        await sbFetch(`maintenance_requests?id=eq.${encodeURIComponent(id)}`, {
-          method: "PATCH",
-          body: JSON.stringify({ status })
+        await sbPatch("maintenance_requests", `id=eq.${encodeURIComponent(reqId)}`, {
+          status: newStatus,
+          admin_note: newNote
         });
-      } catch (e) {}
-      showToast("อัปเดตสถานะคำร้องแล้ว");
+        req.status = newStatus;
+        req.admin_note = newNote;
+        saveLocalCache();
+        await recordBpmLog("UPDATE_MAINT", `อัปเดตคำร้อง ${reqId} ห้อง ${req.room_id} เป็น ${newStatus}`);
+        showToast(`บันทึกสถานะคำร้อง ${reqId} ลงฐานข้อมูลแล้ว`);
+      } catch (err) {
+        showToast("เกิดข้อผิดพลาดในการบันทึกสถานะคำร้อง");
+      }
     }
 
-    async function promptMaintNote(id) {
-      const item = db.maintenance_requests.find(m => m.id === id);
-      if (!item) return;
-      const note = prompt("ระบุหมายเหตุถึงผู้เช่า:", item.admin_note || "");
-      if (note === null) return;
-      item.admin_note = note.trim();
+    // Tab 5: Real Banner Image Upload & Settings
+    function compressBannerCanvas(file, maxWidth = 1400, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round(height * (maxWidth / width));
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            canvas.toBlob(blob => {
+              resolve({ blob, dataUrl });
+            }, "image/jpeg", quality);
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function persistBannerArrayToCloud(newBannerArray) {
+      db.workflow_rules.banner_images = newBannerArray;
       saveLocalCache();
-      try {
-        await sbFetch(`maintenance_requests?id=eq.${encodeURIComponent(id)}`, {
-          method: "PATCH",
-          body: JSON.stringify({ admin_note: item.admin_note })
-        });
-      } catch (e) {}
-      showToast("บันทึกหมายเหตุคำร้องแล้ว");
+      await sbUpsert("workflow_rules", {
+        ...db.workflow_rules,
+        id: 1,
+        banner_images: newBannerArray
+      });
+      renderBannerPreviewGrid();
     }
 
-    // Phase 2: Model (Rules, APIs & Banner Images)
-    function populateRulesForm() {
-      const r = db.workflow_rules;
-      document.getElementById("cfgProjectName").value = r.project_name || "";
-      document.getElementById("cfgPromptPay").value = r.promptpay_id || "";
-      document.getElementById("cfgWaterRate").value = r.water_rate;
-      document.getElementById("cfgWaterMin").value = r.water_min_charge;
-      document.getElementById("cfgElectricRate").value = r.electric_rate;
-      document.getElementById("cfgDueDay").value = r.due_day;
-      document.getElementById("cfgLateFee").value = r.late_fee_per_day;
-      document.getElementById("cfgAdminPass").value = r.admin_password || "";
-      document.getElementById("cfgRpaOverdue").checked = Boolean(r.rpa_auto_overdue);
-      document.getElementById("cfgRpaReceipt").checked = Boolean(r.rpa_auto_receipt);
-      document.getElementById("cfgGeminiKey").value = r.gemini_api_key || "";
-      document.getElementById("cfgSlipEndpoint").value = r.slip_api_endpoint || "";
-      document.getElementById("cfgSlipKey").value = r.slip_api_key || "";
-      renderBannerManager();
-    }
+    async function handleBannerFileUpload() {
+      const input = document.getElementById("bannerFileInput");
+      const statusEl = document.getElementById("bannerUploadStatus");
+      const btn = document.getElementById("uploadBannerBtn");
 
-    function renderBannerManager() {
-      const list = Array.isArray(db.workflow_rules.banner_images) ? db.workflow_rules.banner_images : [];
-      const container = document.getElementById("adminBannerList");
-      if (!list.length) {
-        container.innerHTML = `<div style="font-size:0.85rem; color:var(--text-muted);">ยังไม่มีภาพแบนเนอร์</div>`;
+      if (!input.files || input.files.length === 0) {
+        statusEl.textContent = "กรุณาเลือกไฟล์รูปภาพแบนเนอร์ก่อนกดอัปโหลด";
+        statusEl.className = "alert-box alert-danger";
+        statusEl.classList.remove("hidden");
         return;
       }
-      container.innerHTML = list.map((url, idx) => `
-        <div class="banner-item">
-          <img src="${escapeHtml(url)}" alt="แบนเนอร์ ${idx + 1}" />
+
+      btn.disabled = true;
+      statusEl.textContent = "กำลังอัปโหลดรูปภาพแบนเนอร์และบันทึกลงฐานข้อมูล...";
+      statusEl.className = "alert-box";
+      statusEl.classList.remove("hidden");
+
+      const currentList = Array.isArray(db.workflow_rules.banner_images)
+        ? [...db.workflow_rules.banner_images]
+        : [];
+
+      let uploadedCount = 0;
+      for (let i = 0; i < input.files.length; i++) {
+        const file = input.files[i];
+        try {
+          const { blob, dataUrl } = await compressBannerCanvas(file, 1400, 0.82);
+          const objectPath = `banners/banner_${Date.now()}_${i}.jpg`;
+          let finalUrl = "";
+
+          // Upload to Supabase Storage public bucket (payment-slips/banners/)
+          try {
+            const storageRes = await fetch(`${SUPABASE_BASE_URL}/storage/v1/object/payment-slips/${objectPath}`, {
+              method: "POST",
+              headers: {
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+                "Content-Type": "image/jpeg",
+                "x-upsert": "true"
+              },
+              body: blob
+            });
+            if (storageRes.ok) {
+              finalUrl = `${SUPABASE_BASE_URL}/storage/v1/object/public/payment-slips/${objectPath}`;
+            }
+          } catch (storageErr) {}
+
+          // Fallback to compact Data URL stored directly in PostgreSQL JSONB if Storage bucket rejects
+          if (!finalUrl) {
+            const compact = await compressBannerCanvas(file, 960, 0.72);
+            finalUrl = compact.dataUrl;
+          }
+
+          currentList.push(finalUrl);
+          uploadedCount++;
+        } catch (fileErr) {}
+      }
+
+      try {
+        await persistBannerArrayToCloud(currentList);
+        await recordBpmLog("UPLOAD_BANNER", `อัปโหลดรูปภาพแบนเนอร์ใหม่จำนวน ${uploadedCount} ภาพ`);
+        input.value = "";
+        statusEl.textContent = `อัปโหลดแบนเนอร์จำนวน ${uploadedCount} ภาพและบันทึกลงฐานข้อมูลสำเร็จ`;
+        statusEl.className = "alert-box alert-success";
+        showToast("อัปโหลดรูปภาพแบนเนอร์และบันทึกลงฐานข้อมูลแล้ว");
+      } catch (dbErr) {
+        statusEl.textContent = "เกิดข้อผิดพลาดในการบันทึกรายการแบนเนอร์ลงฐานข้อมูล";
+        statusEl.className = "alert-box alert-danger";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function addManualBannerUrl() {
+      const urlInput = document.getElementById("bannerUrlManualInput");
+      const url = urlInput.value.trim();
+      if (!url) return;
+
+      const currentList = Array.isArray(db.workflow_rules.banner_images)
+        ? [...db.workflow_rules.banner_images]
+        : [];
+      currentList.push(url);
+
+      try {
+        await persistBannerArrayToCloud(currentList);
+        urlInput.value = "";
+        showToast("เพิ่มลิงก์รูปภาพแบนเนอร์ลงฐานข้อมูลแล้ว");
+      } catch (err) {
+        showToast("ไม่สามารถบันทึกลิงก์แบนเนอร์ลงฐานข้อมูลได้");
+      }
+    }
+
+    async function moveBannerItem(index, dir) {
+      const list = [...(db.workflow_rules.banner_images || [])];
+      const target = index + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[index], list[target]] = [list[target], list[index]];
+      try {
+        await persistBannerArrayToCloud(list);
+        showToast("อัปเดตลำดับแบนเนอร์ลงฐานข้อมูลแล้ว");
+      } catch (err) {
+        showToast("ไม่สามารถบันทึกการเรียงลำดับได้");
+      }
+    }
+
+    async function deleteBannerItem(index) {
+      const list = [...(db.workflow_rules.banner_images || [])];
+      list.splice(index, 1);
+      try {
+        await persistBannerArrayToCloud(list);
+        await recordBpmLog("DELETE_BANNER", `ลบรูปภาพแบนเนอร์ลำดับที่ ${index + 1}`);
+        showToast("ลบรูปภาพแบนเนอร์ออกจากฐานข้อมูลแล้ว");
+      } catch (err) {
+        showToast("ไม่สามารถลบรูปภาพแบนเนอร์ได้");
+      }
+    }
+
+    function renderBannerPreviewGrid() {
+      const grid = document.getElementById("bannerPreviewGrid");
+      const list = Array.isArray(db.workflow_rules.banner_images) ? db.workflow_rules.banner_images : [];
+      if (!list.length) {
+        grid.innerHTML = `<div style="color: var(--text-muted); font-size: 0.88rem; padding: 12px 0;">ยังไม่มีรูปภาพแบนเนอร์ที่กำหนดไว้</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((src, idx) => `
+        <div class="banner-item-card">
+          <img class="banner-thumb" src="${escapeHtml(src)}" alt="แบนเนอร์ที่ ${idx + 1}" />
           <div class="banner-item-actions">
-            <span>ภาพที่ ${idx + 1}</span>
-            <button type="button" class="btn btn-danger" style="padding: 2px 8px; font-size: 0.76rem;" onclick="removeBannerImage(${idx})">ลบ</button>
+            <span style="font-size: 0.78rem; color: var(--text-muted);">ภาพที่ ${idx + 1}</span>
+            <div style="display: flex; gap: 4px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveBannerItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>&#10094;</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveBannerItem(${idx}, 1)" ${idx === list.length - 1 ? "disabled" : ""}>&#10095;</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteBannerItem(${idx})">ลบ</button>
+            </div>
           </div>
         </div>
       `).join("");
     }
 
-    function addBannerImage() {
-      const input = document.getElementById("newBannerUrl");
-      const url = input.value.trim();
-      if (!url) return;
-      if (!Array.isArray(db.workflow_rules.banner_images)) db.workflow_rules.banner_images = [];
-      db.workflow_rules.banner_images.push(url);
-      input.value = "";
-      renderBannerManager();
-    }
-
-    function removeBannerImage(idx) {
-      db.workflow_rules.banner_images.splice(idx, 1);
-      renderBannerManager();
+    function renderSettingsTab() {
+      const r = db.workflow_rules;
+      document.getElementById("cfgProjectName").value = r.project_name || "";
+      document.getElementById("cfgPromptPay").value = r.promptpay_id || "";
+      document.getElementById("cfgAdminPass").value = r.admin_password || "admin1234";
+      document.getElementById("cfgWaterRate").value = Number(r.water_rate || 0);
+      document.getElementById("cfgWaterMin").value = Number(r.water_min_charge || 0);
+      document.getElementById("cfgElecRate").value = Number(r.electric_rate || 0);
+      document.getElementById("cfgDueDay").value = Number(r.due_day || 5);
+      document.getElementById("cfgLateFee").value = Number(r.late_fee_per_day || 0);
+      document.getElementById("cfgGeminiKey").value = r.gemini_api_key || "";
+      document.getElementById("cfgSlipEndpoint").value = r.slip_api_endpoint || "";
+      document.getElementById("cfgSlipKey").value = r.slip_api_key || "";
+      document.getElementById("cfgAutoOverdue").checked = Boolean(r.rpa_auto_overdue);
+      document.getElementById("cfgAutoReceipt").checked = Boolean(r.rpa_auto_receipt);
+      renderBannerPreviewGrid();
     }
 
     async function saveWorkflowRules(e) {
       e.preventDefault();
-      const updated = {
+      const updatedRules = {
+        ...db.workflow_rules,
         id: 1,
         project_name: document.getElementById("cfgProjectName").value.trim(),
         promptpay_id: document.getElementById("cfgPromptPay").value.trim(),
-        water_rate: Number(document.getElementById("cfgWaterRate").value),
-        water_min_charge: Number(document.getElementById("cfgWaterMin").value),
-        electric_rate: Number(document.getElementById("cfgElectricRate").value),
-        due_day: Number(document.getElementById("cfgDueDay").value),
-        late_fee_per_day: Number(document.getElementById("cfgLateFee").value),
         admin_password: document.getElementById("cfgAdminPass").value.trim(),
-        rpa_auto_overdue: document.getElementById("cfgRpaOverdue").checked,
-        rpa_auto_receipt: document.getElementById("cfgRpaReceipt").checked,
-        gemini_api_key: document.getElementById("cfgGeminiKey").value.trim().replace(/^["']|["']$/g, ""),
+        water_rate: Number(document.getElementById("cfgWaterRate").value || 0),
+        water_min_charge: Number(document.getElementById("cfgWaterMin").value || 0),
+        electric_rate: Number(document.getElementById("cfgElecRate").value || 0),
+        due_day: Number(document.getElementById("cfgDueDay").value || 5),
+        late_fee_per_day: Number(document.getElementById("cfgLateFee").value || 0),
+        gemini_api_key: document.getElementById("cfgGeminiKey").value.trim(),
         slip_api_endpoint: document.getElementById("cfgSlipEndpoint").value.trim(),
         slip_api_key: document.getElementById("cfgSlipKey").value.trim(),
-        banner_images: db.workflow_rules.banner_images || [],
-        updated_at: new Date().toISOString()
+        rpa_auto_overdue: document.getElementById("cfgAutoOverdue").checked,
+        rpa_auto_receipt: document.getElementById("cfgAutoReceipt").checked
       };
 
-      db.workflow_rules = updated;
-      saveLocalCache();
-
+      const btn = document.getElementById("saveSettingsBtn");
+      btn.disabled = true;
       try {
-        await sbFetch("workflow_rules?on_conflict=id", {
-          method: "POST",
-          headers: { "Prefer": "resolution=merge-duplicates" },
-          body: JSON.stringify(updated)
-        });
-      } catch (err) {}
-
-      await recordBpmLog("MODEL", "ปรับปรุงกฎธุรกิจและการเชื่อมต่อ API", `บันทึกการตั้งค่าโครงการ ${updated.project_name}`);
-      renderAdminAll();
-      showToast("บันทึกการตั้งค่าระบบและคีย์ API เรียบร้อยแล้ว");
-    }
-
-    // Phase 3: Execute (Meter Billing & Slip Verification)
-    function populateExecuteSelect() {
-      const select = document.getElementById("execRoomSelect");
-      const currentVal = select.value;
-      const activeRooms = db.rooms.filter(r => r.status === "OCCUPIED");
-      select.innerHTML = activeRooms.map(r => `
-        <option value="${escapeHtml(r.id)}">ห้อง ${escapeHtml(r.id)} - ${escapeHtml(r.tenant_name || "ผู้เช่า")}</option>
-      `).join("");
-      if (currentVal && activeRooms.some(r => r.id === currentVal)) select.value = currentVal;
-      updateMeterPreview();
-    }
-
-    function updateMeterPreview() {
-      const roomId = document.getElementById("execRoomSelect").value;
-      const room = db.rooms.find(r => r.id === roomId);
-      const previewBox = document.getElementById("meterPreviewBox");
-      const alertBox = document.getElementById("meterAlert");
-      const btn = document.getElementById("btnIssueBill");
-
-      if (!room) {
-        previewBox.innerHTML = "ไม่พบข้อมูลห้องพักที่พร้อมออกบิล";
-        return;
-      }
-
-      const prevW = Number(room.water_meter);
-      const prevE = Number(room.electric_meter);
-      document.getElementById("lblPrevWater").textContent = `มิเตอร์น้ำครั้งใหม่ (ครั้งก่อน: ${prevW})`;
-      document.getElementById("lblPrevElectric").textContent = `มิเตอร์ไฟครั้งใหม่ (ครั้งก่อน: ${prevE})`;
-
-      const currWInput = document.getElementById("execWaterCurr").value;
-      const currEInput = document.getElementById("execElectricCurr").value;
-      const currW = currWInput === "" ? prevW : Number(currWInput);
-      const currE = currEInput === "" ? prevE : Number(currEInput);
-
-      if (currW < prevW || currE < prevE) {
-        alertBox.textContent = "เลขมิเตอร์ครั้งใหม่ต้องไม่ต่ำกว่าเลขมิเตอร์ครั้งก่อน";
-        alertBox.classList.remove("hidden");
-        btn.disabled = true;
-      } else {
-        alertBox.classList.add("hidden");
+        await sbUpsert("workflow_rules", updatedRules);
+        db.workflow_rules = updatedRules;
+        saveLocalCache();
+        await recordBpmLog("SAVE_RULES", "อัปเดตการตั้งค่าโครงการ อัตราค่าบริการ และคีย์ API");
+        renderAdminDashboard();
+        showToast("บันทึกการตั้งค่าทั้งหมดลงฐานข้อมูล Supabase เรียบร้อยแล้ว");
+      } catch (err) {
+        showToast("เกิดข้อผิดพลาดในการบันทึกการตั้งค่าลงฐานข้อมูล");
+      } finally {
         btn.disabled = false;
       }
-
-      const wUnits = Math.max(0, currW - prevW);
-      const eUnits = Math.max(0, currE - prevE);
-      const wRaw = wUnits * Number(db.workflow_rules.water_rate);
-      const wAmount = Math.max(wRaw, Number(db.workflow_rules.water_min_charge));
-      const eAmount = eUnits * Number(db.workflow_rules.electric_rate);
-      const rent = Number(room.rent_amount);
-      const common = Number(room.common_fee);
-      const total = rent + common + wAmount + eAmount;
-
-      previewBox.innerHTML = `
-        <div class="preview-row"><span>ค่าเช่าพื้นฐาน</span><span>${formatCurrency(rent)} บาท</span></div>
-        <div class="preview-row"><span>ค่าส่วนกลาง</span><span>${formatCurrency(common)} บาท</span></div>
-        <div class="preview-row"><span>ค่าน้ำประปา (${wUnits.toFixed(2)} หน่วย)</span><span>${formatCurrency(wAmount)} บาท</span></div>
-        <div class="preview-row"><span>ค่าไฟฟ้า (${eUnits.toFixed(2)} หน่วย)</span><span>${formatCurrency(eAmount)} บาท</span></div>
-        <div class="preview-total"><span>ยอดแจ้งหนี้สุทธิ</span><span>${formatCurrency(total)} บาท</span></div>
-      `;
     }
 
-    async function createInvoiceFromMeter(e) {
-      e.preventDefault();
-      const roomId = document.getElementById("execRoomSelect").value;
-      const month = document.getElementById("execBillingMonth").value;
-      const room = db.rooms.find(r => r.id === roomId);
-      if (!room) return;
-
-      const prevW = Number(room.water_meter);
-      const prevE = Number(room.electric_meter);
-      const currW = Number(document.getElementById("execWaterCurr").value);
-      const currE = Number(document.getElementById("execElectricCurr").value);
-      if (currW < prevW || currE < prevE) return;
-
-      const wUnits = currW - prevW;
-      const eUnits = currE - prevE;
-      const wAmount = Math.max(wUnits * Number(db.workflow_rules.water_rate), Number(db.workflow_rules.water_min_charge));
-      const eAmount = eUnits * Number(db.workflow_rules.electric_rate);
-      const rent = Number(room.rent_amount);
-      const common = Number(room.common_fee);
-      const total = rent + common + wAmount + eAmount;
-
-      const dueDay = String(db.workflow_rules.due_day || 5).padStart(2, "0");
-      const billId = `INV-${month.replace("-", "")}-${room.id}`;
-
-      const newBill = {
-        id: billId,
-        room_id: room.id,
-        billing_month: month,
-        water_prev: prevW,
-        water_curr: currW,
-        water_units: wUnits,
-        water_amount: wAmount,
-        electric_prev: prevE,
-        electric_curr: currE,
-        electric_units: eUnits,
-        electric_amount: eAmount,
-        rent_amount: rent,
-        common_fee: common,
-        late_fee: 0,
-        total_amount: total,
-        due_date: `${month}-${dueDay}`,
-        status: "UNPAID",
-        slip_url: "",
-        slip_verify_data: null,
-        reject_reason: "",
-        receipt_no: "",
-        paid_at: null,
-        created_at: new Date().toISOString()
-      };
-
-      const bIdx = db.bills.findIndex(b => b.id === billId);
-      if (bIdx !== -1) db.bills[bIdx] = newBill;
-      else db.bills.unshift(newBill);
-
-      room.water_meter = currW;
-      room.electric_meter = currE;
-      room.updated_at = new Date().toISOString();
-      saveLocalCache();
-
-      try {
-        await Promise.all([
-          sbFetch("bills?on_conflict=id", {
-            method: "POST",
-            headers: { "Prefer": "resolution=merge-duplicates" },
-            body: JSON.stringify(newBill)
-          }),
-          sbFetch(`rooms?id=eq.${encodeURIComponent(room.id)}`, {
-            method: "PATCH",
-            body: JSON.stringify({ water_meter: currW, electric_meter: currE, updated_at: room.updated_at })
-          })
-        ]);
-      } catch (err) {}
-
-      await recordBpmLog("EXECUTE", "ออกใบแจ้งหนี้และอัปเดตมิเตอร์", `สร้างบิล ${billId} ยอดสุทธิ ${formatCurrency(total)} บาท`);
-      document.getElementById("execWaterCurr").value = "";
-      document.getElementById("execElectricCurr").value = "";
-      renderAdminAll();
-      showToast(`ออกใบแจ้งหนี้ ${billId} เรียบร้อยแล้ว`);
-    }
-
-    function renderSlipQueue() {
-      const queue = db.bills.filter(b => b.status === "SLIP_SUBMITTED");
-      document.getElementById("slipQueueCount").textContent = `${queue.length} รายการ`;
-      const tbody = document.getElementById("slipQueueBody");
-
-      if (!queue.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center">ไม่มีสลิปรอตรวจสอบ</td></tr>`;
+    // Tab 6: Logs
+    function renderLogsTab() {
+      const tbody = document.getElementById("bpmLogsBody");
+      if (!db.bpm_logs.length) {
+        tbody.innerHTML = `<tr><td colspan="3" class="text-center">ยังไม่มีบันทึกประวัติการทำงาน</td></tr>`;
         return;
       }
-
-      tbody.innerHTML = queue.map(b => {
-        const apiBadge = b.slip_verify_data
-          ? `<span class="badge badge-paid">มีผลตรวจ API</span>`
-          : `<span class="badge badge-unpaid">รอตรวจด้วยตนเอง</span>`;
-        return `
-          <tr>
-            <td>${escapeHtml(b.id)}</td>
-            <td>${escapeHtml(b.room_id)}</td>
-            <td class="text-right">${formatCurrency(b.total_amount)}</td>
-            <td class="text-center">${apiBadge}</td>
-            <td class="text-center">
-              <button type="button" class="btn btn-primary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="openSlipModal('${escapeHtml(b.id)}')">ตรวจสอบสลิป</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function openSlipModal(billId) {
-      const bill = db.bills.find(b => b.id === billId);
-      if (!bill) return;
-      inspectingBillId = billId;
-      document.getElementById("slipModalTitle").textContent = `ตรวจสอบสลิป: ${bill.id} (ห้อง ${bill.room_id})`;
-      document.getElementById("slipModalMeta").innerHTML = `
-        <div><strong>ยอดเรียกเก็บสุทธิ:</strong> ${formatCurrency(bill.total_amount)} บาท</div>
-        ${bill.slip_verify_data ? `<div><strong>ข้อมูลจาก Slip Verification API:</strong> ${escapeHtml(JSON.stringify(bill.slip_verify_data))}</div>` : ""}
-      `;
-      document.getElementById("slipModalImage").src = bill.slip_url || "";
-      document.getElementById("slipRejectReason").value = "";
-      document.getElementById("slipModal").classList.add("open");
-    }
-
-    function closeSlipModal() {
-      inspectingBillId = null;
-      document.getElementById("slipModal").classList.remove("open");
-    }
-
-    async function processSlipDecision(approved) {
-      if (!inspectingBillId) return;
-      const bill = db.bills.find(b => b.id === inspectingBillId);
-      if (!bill) return;
-
-      const reason = document.getElementById("slipRejectReason").value.trim();
-      if (!approved && !reason) {
-        showToast("กรุณาระบุเหตุผลในการปฏิเสธสลิป");
-        return;
-      }
-
-      if (approved) {
-        bill.status = "PAID";
-        bill.receipt_no = `REC-${bill.billing_month.replace("-", "")}-${bill.room_id}`;
-        bill.paid_at = new Date().toISOString();
-        bill.reject_reason = "";
-      } else {
-        bill.status = "UNPAID";
-        bill.reject_reason = reason;
-      }
-
-      saveLocalCache();
-      try {
-        await sbFetch(`bills?id=eq.${encodeURIComponent(bill.id)}`, {
-          method: "PATCH",
-          body: JSON.stringify({
-            status: bill.status,
-            receipt_no: bill.receipt_no,
-            paid_at: bill.paid_at,
-            reject_reason: bill.reject_reason
-          })
-        });
-      } catch (e) {}
-
-      await recordBpmLog(
-        "EXECUTE",
-        approved ? "อนุมัติสลิปและออกใบเสร็จ" : "ปฏิเสธหลักฐานการชำระเงิน",
-        approved ? `อนุมัติบิล ${bill.id} ออกใบเสร็จ ${bill.receipt_no}` : `ปฏิเสธบิล ${bill.id}: ${reason}`
-      );
-
-      closeSlipModal();
-      renderAdminAll();
-      showToast(approved ? "อนุมัติการชำระเงินเรียบร้อยแล้ว" : "ปฏิเสธสลิปเรียบร้อยแล้ว");
-    }
-
-    // Phase 4: Monitor (KPIs, Bills Table, CSV & Audit Logs)
-    function renderMonitorDashboard() {
-      const totalBilled = db.bills.reduce((sum, b) => sum + Number(b.total_amount), 0);
-      const totalPaid = db.bills.filter(b => b.status === "PAID").reduce((sum, b) => sum + Number(b.total_amount), 0);
-      const totalPending = totalBilled - totalPaid;
-      const rate = totalBilled > 0 ? (totalPaid / totalBilled) * 100 : 0;
-
-      document.getElementById("kpiTotalBilled").textContent = formatCurrency(totalBilled);
-      document.getElementById("kpiTotalPaid").textContent = formatCurrency(totalPaid);
-      document.getElementById("kpiTotalPending").textContent = formatCurrency(totalPending);
-      document.getElementById("kpiCollectionRate").textContent = `${rate.toFixed(1)}%`;
-
-      renderMonitorBills();
-      renderAuditLogs();
-    }
-
-    function renderMonitorBills() {
-      const q = document.getElementById("filterBillSearch").value.trim().toLowerCase();
-      const st = document.getElementById("filterBillStatus").value;
-
-      const filtered = db.bills.filter(b => {
-        const matchStatus = st === "ALL" || b.status === st;
-        const matchQuery = !q || b.id.toLowerCase().includes(q) || b.room_id.toLowerCase().includes(q);
-        return matchStatus && matchQuery;
-      });
-
-      const statusLabels = {
-        PAID: `<span class="badge badge-paid">ชำระแล้ว</span>`,
-        SLIP_SUBMITTED: `<span class="badge badge-pending">รอตรวจสอบสลิป</span>`,
-        OVERDUE: `<span class="badge badge-overdue">เกินกำหนดชำระ</span>`,
-        UNPAID: `<span class="badge badge-unpaid">รอชำระเงิน</span>`
-      };
-
-      document.getElementById("monitorBillsBody").innerHTML = filtered.map(b => `
+      tbody.innerHTML = db.bpm_logs.map(l => `
         <tr>
-          <td>${escapeHtml(b.id)}</td>
-          <td>${escapeHtml(b.room_id)}</td>
-          <td>${escapeHtml(b.billing_month)}</td>
-          <td class="text-right">${formatCurrency(b.water_amount)}</td>
-          <td class="text-right">${formatCurrency(b.electric_amount)}</td>
-          <td class="text-right">${formatCurrency(b.late_fee)}</td>
-          <td class="text-right"><strong>${formatCurrency(b.total_amount)}</strong></td>
-          <td class="text-center">${statusLabels[b.status] || escapeHtml(b.status)}</td>
-          <td>${escapeHtml(b.receipt_no || "-")}</td>
-        </tr>
-      `).join("");
-    }
-
-    function exportBillsCSV() {
-      const headers = ["เลขที่บิล", "ห้อง", "รอบเดือน", "หน่วยน้ำ", "ค่าน้ำ", "หน่วยไฟ", "ค่าไฟ", "ค่าเช่า", "ค่าส่วนกลาง", "ค่าปรับ", "ยอดสุทธิ", "สถานะ", "เลขที่ใบเสร็จ"];
-      const rows = db.bills.map(b => [
-        b.id, b.room_id, b.billing_month, b.water_units, b.water_amount,
-        b.electric_units, b.electric_amount, b.rent_amount, b.common_fee,
-        b.late_fee, b.total_amount, b.status, b.receipt_no || ""
-      ]);
-      const csvContent = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `VoltFlow_Report_${new Date().toISOString().slice(0, 10)}.csv`;
-      link.click();
-    }
-
-    function renderAuditLogs() {
-      const phase = document.getElementById("filterLogPhase").value;
-      const list = db.bpm_logs.filter(l => phase === "ALL" || l.phase === phase).slice(0, 100);
-      document.getElementById("auditLogsBody").innerHTML = list.map(l => `
-        <tr>
-          <td style="white-space: nowrap;">${(l.created_at || "").replace("T", " ").slice(0, 19)}</td>
-          <td><span class="badge badge-pending">${escapeHtml(l.phase)}</span></td>
+          <td style="white-space: nowrap;">${escapeHtml((l.created_at || "").replace("T", " ").slice(0, 19))}</td>
           <td><strong>${escapeHtml(l.action)}</strong></td>
           <td>${escapeHtml(l.detail)}</td>
-          <td>${escapeHtml(l.actor)}</td>
         </tr>
-      `).join("");
-    }
-
-    // Phase 5: Optimize (RPA Batch Audit & Resource Analytics)
-    async function runRpaBatchAudit() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const feePerDay = Number(db.workflow_rules.late_fee_per_day || 0);
-      let updatedCount = 0;
-
-      for (const bill of db.bills) {
-        if (bill.status === "UNPAID" || bill.status === "OVERDUE") {
-          const due = new Date(bill.due_date);
-          due.setHours(0, 0, 0, 0);
-          if (today > due) {
-            const diffDays = Math.floor((today - due) / (1000 * 60 * 60 * 24));
-            const newLateFee = diffDays * feePerDay;
-            const baseTotal = Number(bill.rent_amount) + Number(bill.common_fee) + Number(bill.water_amount) + Number(bill.electric_amount);
-            bill.late_fee = newLateFee;
-            bill.total_amount = baseTotal + newLateFee;
-            bill.status = "OVERDUE";
-            updatedCount++;
-
-            try {
-              await sbFetch(`bills?id=eq.${encodeURIComponent(bill.id)}`, {
-                method: "PATCH",
-                body: JSON.stringify({
-                  late_fee: bill.late_fee,
-                  total_amount: bill.total_amount,
-                  status: "OVERDUE"
-                })
-              });
-            } catch (e) {}
-          }
-        }
-      }
-
-      saveLocalCache();
-      await recordBpmLog("OPTIMIZE", "ประมวลผล RPA Batch Audit", `ตรวจสอบบิลเกินกำหนดและคำนวณค่าปรับจำนวน ${updatedCount} รายการ`);
-      document.getElementById("rpaResultBox").textContent = `ประมวลผลเสร็จสิ้น: อัปเดตบิลเกินกำหนดและคำนวณค่าปรับจำนวน ${updatedCount} รายการ`;
-      renderAdminAll();
-      showToast(`RPA Batch Audit เสร็จสิ้น (${updatedCount} รายการ)`);
-    }
-
-    function renderOptimizeAnalytics() {
-      const totalWater = db.bills.reduce((s, b) => s + Number(b.water_units), 0);
-      const totalElectric = db.bills.reduce((s, b) => s + Number(b.electric_units), 0);
-
-      document.getElementById("optTotalWater").textContent = `${totalWater.toFixed(2)} หน่วย`;
-      document.getElementById("optTotalElectric").textContent = `${totalElectric.toFixed(2)} หน่วย`;
-
-      const byRoom = {};
-      db.bills.forEach(b => {
-        if (!byRoom[b.room_id]) byRoom[b.room_id] = { room_id: b.room_id, water: 0, electric: 0 };
-        byRoom[b.room_id].water += Number(b.water_units);
-        byRoom[b.room_id].electric += Number(b.electric_units);
-      });
-
-      const ranked = Object.values(byRoom).sort((a, b) => (b.electric + b.water) - (a.electric + a.water));
-      document.getElementById("optRankingBody").innerHTML = ranked.map((r, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${escapeHtml(r.room_id)}</strong></td>
-          <td class="text-right">${r.water.toFixed(2)}</td>
-          <td class="text-right">${r.electric.toFixed(2)}</td>
-        </tr>
-      `).join("");
-
-      const advisories = [];
-      const overdueCount = db.bills.filter(b => b.status === "OVERDUE").length;
-      if (overdueCount > 0) {
-        advisories.push(`พบรายการบิลค้างชำระเกินกำหนดจำนวน ${overdueCount} รายการ แนะนำให้ส่งลิงก์ชำระเงินซ้ำให้ผู้เช่า`);
-      }
-      if (ranked.length > 0) {
-        advisories.push(`ห้อง ${ranked[0].room_id} มีปริมาณการใช้ทรัพยากรรวมสูงสุด (${ranked[0].electric.toFixed(2)} หน่วยไฟ / ${ranked[0].water.toFixed(2)} หน่วยน้ำ) ควรตรวจสอบประสิทธิภาพเครื่องปรับอากาศและมิเตอร์ประจำรอบ`);
-      }
-      const vacantCount = db.rooms.filter(r => r.status === "VACANT").length;
-      if (vacantCount > 0) {
-        advisories.push(`มีห้องว่างจำนวน ${vacantCount} ห้อง พร้อมเปิดรับผู้เช่าใหม่ในระบบ`);
-      }
-      if (!advisories.length) {
-        advisories.push("การดำเนินงานและการจัดเก็บค่าบริการอยู่ในเกณฑ์ปกติ");
-      }
-
-      document.getElementById("optAdvisoryList").innerHTML = advisories.map(txt => `
-        <div class="preview-panel">${escapeHtml(txt)}</div>
       `).join("");
     }
 
@@ -1803,19 +2130,20 @@
         .replace(/"/g, "&quot;");
     }
 
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      setTimeout(() => { box.style.display = "none"; }, 3000);
-    }
+    // Periodic Cross-Browser Sync
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncAllData(false);
+    });
+    setInterval(() => {
+      if (document.visibilityState === "visible") syncAllData(false);
+    }, 20000);
 
     // Boot
     (async function init() {
-      setTheme(localStorage.getItem("voltflow_theme") || "system");
-      await syncAllData();
+      setTheme(localStorage.getItem("voltflow_theme") || "dark");
+      await syncAllData(false);
       if (sessionStorage.getItem("voltflow_admin_auth") === "1") {
-        showAdminPortal();
+        showAdminDashboard();
       }
     })();
   </script>
