@@ -156,7 +156,7 @@
     }
 
     .sync-badge.online {
-      border-color: rgba(215, 243, 106, 0.4);
+      border-color: rgba(215, 243, 106, 0.55);
       color: var(--accent-lime);
     }
 
@@ -1177,21 +1177,21 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add("hidden"), 3600);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 4500);
     }
 
-    function setCloudStatus(isOnline) {
+    function setCloudStatus(isOnline, detailText = "") {
       const badge = document.getElementById("cloudSyncStatus");
       if (isOnline) {
-        badge.textContent = "SUPABASE CLOUD: SYNCED";
+        badge.textContent = detailText || "SUPABASE CLOUD: SYNCED";
         badge.classList.add("online");
       } else {
-        badge.textContent = "LOCAL CACHE MODE";
+        badge.textContent = detailText || "LOCAL CACHE MODE";
         badge.classList.remove("online");
       }
     }
 
-    // Supabase Database Engine (Cloud First + Auto Schema Column Fallback)
+    // Supabase Database Engine (Resilient Patch-First + Auto Schema Column Adaptation)
     function loadLocalCache() {
       try {
         const raw = localStorage.getItem(LOCAL_DB_KEY);
@@ -1208,6 +1208,13 @@
       } catch (e) {}
     }
 
+    function extractSupabaseError(err) {
+      if (err && err.parsed && err.parsed.message) {
+        return `${err.parsed.message}${err.parsed.details ? " (" + err.parsed.details + ")" : ""}`;
+      }
+      return err && err.message ? err.message : "Unknown database error";
+    }
+
     async function sbFetch(path, options = {}) {
       const headers = {
         "apikey": SUPABASE_ANON_KEY,
@@ -1217,18 +1224,89 @@
       };
       const res = await fetch(`${SUPABASE_URL}${path}`, { ...options, headers });
       const text = await res.text();
+      let parsed = null;
+      try {
+        parsed = text ? JSON.parse(text) : null;
+      } catch (e) {}
+
       if (!res.ok) {
-        const err = new Error(`HTTP ${res.status}: ${text}`);
+        const err = new Error(parsed?.message || `HTTP ${res.status}`);
         err.status = res.status;
         err.body = text;
+        err.parsed = parsed;
         throw err;
       }
-      return text ? JSON.parse(text) : null;
+      return parsed;
     }
 
-    async function sbUpsert(table, rowObj) {
+    function adaptPayloadToSchemaError(cleanPayload, err) {
+      const rawMsg = `${err?.parsed?.message || ""} ${err?.parsed?.details || ""} ${err?.body || ""}`;
+
+      // 1. Missing column in table (PGRST204 / 42703)
+      const colMatch = rawMsg.match(/Could not find the '([^']+)' column/) ||
+                       rawMsg.match(/column "([^"]+)" of relation "[^"]+" does not exist/) ||
+                       rawMsg.match(/column "([^"]+)" does not exist/);
+      if (colMatch && colMatch[1] && Object.prototype.hasOwnProperty.call(cleanPayload, colMatch[1])) {
+        delete cleanPayload[colMatch[1]];
+        return true;
+      }
+
+      // 2. Auto-increment integer / UUID mismatch on id (22P02)
+      if (/invalid input syntax for type (bigint|integer|uuid)/i.test(rawMsg) && Object.prototype.hasOwnProperty.call(cleanPayload, "id")) {
+        delete cleanPayload.id;
+        return true;
+      }
+
+      // 3. banner_images stored as text instead of jsonb/array
+      if (/banner_images/i.test(rawMsg) && Array.isArray(cleanPayload.banner_images)) {
+        cleanPayload.banner_images = JSON.stringify(cleanPayload.banner_images);
+        return true;
+      }
+
+      return false;
+    }
+
+    async function sbPatch(table, filterQuery, updatesObj) {
+      const cleanPayload = { ...updatesObj };
+      for (let attempt = 0; attempt < 25; attempt++) {
+        if (Object.keys(cleanPayload).length === 0) return [];
+        try {
+          const res = await sbFetch(`${table}?${filterQuery}`, {
+            method: "PATCH",
+            headers: { "Prefer": "return=representation" },
+            body: JSON.stringify(cleanPayload)
+          });
+          setCloudStatus(true);
+          return Array.isArray(res) ? res : (res ? [res] : []);
+        } catch (err) {
+          if (adaptPayloadToSchemaError(cleanPayload, err)) continue;
+          throw err;
+        }
+      }
+      return [];
+    }
+
+    async function sbSaveRow(table, rowObj, matchKey = "id") {
+      const keyVal = rowObj[matchKey];
+
+      // Step 1: Try updating existing row via PATCH first (avoids INSERT RLS conflicts when row exists)
+      if (keyVal !== undefined && keyVal !== null && keyVal !== "") {
+        const updateFields = { ...rowObj };
+        delete updateFields[matchKey];
+        try {
+          const updated = await sbPatch(table, `${matchKey}=eq.${encodeURIComponent(keyVal)}`, updateFields);
+          if (Array.isArray(updated) && updated.length > 0) {
+            setCloudStatus(true);
+            return updated[0];
+          }
+        } catch (patchErr) {
+          // Proceed to INSERT if PATCH failed due to non-existence or check INSERT next
+        }
+      }
+
+      // Step 2: Insert new row (or upsert) via POST
       const cleanPayload = { ...rowObj };
-      for (let attempt = 0; attempt < 5; attempt++) {
+      for (let attempt = 0; attempt < 25; attempt++) {
         try {
           const res = await sbFetch(table, {
             method: "POST",
@@ -1238,34 +1316,7 @@
           setCloudStatus(true);
           return Array.isArray(res) ? res[0] : res;
         } catch (err) {
-          const match = String(err.body || "").match(/Could not find the '([^']+)' column/);
-          if (match && match[1] && Object.prototype.hasOwnProperty.call(cleanPayload, match[1])) {
-            delete cleanPayload[match[1]];
-            continue;
-          }
-          setCloudStatus(false);
-          throw err;
-        }
-      }
-    }
-
-    async function sbPatch(table, filterQuery, updatesObj) {
-      const cleanPayload = { ...updatesObj };
-      for (let attempt = 0; attempt < 5; attempt++) {
-        try {
-          const res = await sbFetch(`${table}?${filterQuery}`, {
-            method: "PATCH",
-            headers: { "Prefer": "return=representation" },
-            body: JSON.stringify(cleanPayload)
-          });
-          setCloudStatus(true);
-          return Array.isArray(res) ? res[0] : res;
-        } catch (err) {
-          const match = String(err.body || "").match(/Could not find the '([^']+)' column/);
-          if (match && match[1] && Object.prototype.hasOwnProperty.call(cleanPayload, match[1])) {
-            delete cleanPayload[match[1]];
-            continue;
-          }
+          if (adaptPayloadToSchemaError(cleanPayload, err)) continue;
           setCloudStatus(false);
           throw err;
         }
@@ -1274,33 +1325,56 @@
 
     async function syncAllData(manual = false) {
       loadLocalCache();
-      try {
-        const [rooms, bills, rules, maint, logs] = await Promise.all([
-          sbFetch("rooms?select=*&order=id.asc"),
-          sbFetch("bills?select=*&order=billing_month.desc,created_at.desc"),
-          sbFetch("workflow_rules?select=*&id=eq.1"),
-          sbFetch("maintenance_requests?select=*&order=created_at.desc"),
-          sbFetch("bpm_logs?select=*&order=created_at.desc&limit=50").catch(() => null)
-        ]);
+      let successCount = 0;
+      let lastErrorMsg = "";
 
-        if (Array.isArray(rooms)) db.rooms = rooms;
-        if (Array.isArray(bills)) db.bills = bills;
-        if (Array.isArray(rules) && rules.length > 0) {
-          db.workflow_rules = { ...db.workflow_rules, ...rules[0] };
-          if (!Array.isArray(db.workflow_rules.banner_images)) {
-            db.workflow_rules.banner_images = [];
+      const [roomsRes, billsRes, rulesRes, maintRes, logsRes] = await Promise.all([
+        sbFetch("rooms?select=*").then(d => { successCount++; return d; }).catch(e => { lastErrorMsg = extractSupabaseError(e); return null; }),
+        sbFetch("bills?select=*").then(d => { successCount++; return d; }).catch(e => { lastErrorMsg = extractSupabaseError(e); return null; }),
+        sbFetch("workflow_rules?select=*").then(d => { successCount++; return d; }).catch(e => { lastErrorMsg = extractSupabaseError(e); return null; }),
+        sbFetch("maintenance_requests?select=*").then(d => { successCount++; return d; }).catch(e => { lastErrorMsg = extractSupabaseError(e); return null; }),
+        sbFetch("bpm_logs?select=*").then(d => { successCount++; return d; }).catch(() => null)
+      ]);
+
+      if (successCount > 0) {
+        if (Array.isArray(roomsRes)) {
+          db.rooms = roomsRes.sort((a, b) => String(a.id || "").localeCompare(String(b.id || "")));
+        }
+        if (Array.isArray(billsRes)) {
+          db.bills = billsRes.sort((a, b) => String(b.billing_month || "").localeCompare(String(a.billing_month || "")));
+        }
+        if (Array.isArray(rulesRes)) {
+          if (rulesRes.length > 0) {
+            const existingRow = rulesRes.find(r => String(r.id) === "1") || rulesRes[0];
+            let parsedBanners = existingRow.banner_images;
+            if (typeof parsedBanners === "string") {
+              try { parsedBanners = JSON.parse(parsedBanners); } catch (e) { parsedBanners = []; }
+            }
+            db.workflow_rules = {
+              ...db.workflow_rules,
+              ...existingRow,
+              banner_images: Array.isArray(parsedBanners) ? parsedBanners : db.workflow_rules.banner_images
+            };
+          } else {
+            // Seed initial row id=1 in workflow_rules if table is empty
+            sbSaveRow("workflow_rules", { ...db.workflow_rules, id: 1 }, "id").catch(() => {});
           }
         }
-        if (Array.isArray(maint)) db.maintenance_requests = maint;
-        if (Array.isArray(logs)) db.bpm_logs = logs;
+        if (Array.isArray(maintRes)) {
+          db.maintenance_requests = maintRes.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+        }
+        if (Array.isArray(logsRes)) {
+          db.bpm_logs = logsRes.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || ""))).slice(0, 60);
+        }
 
         saveLocalCache();
-        setCloudStatus(true);
+        setCloudStatus(true, "SUPABASE CLOUD: SYNCED");
         if (manual) showToast("ซิงก์ข้อมูลล่าสุดจากฐานข้อมูล Supabase เรียบร้อยแล้ว");
-      } catch (err) {
-        setCloudStatus(false);
-        if (manual) showToast("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์กลางได้ กำลังแสดงข้อมูลจากแคชในเครื่อง");
+      } else {
+        setCloudStatus(false, "SUPABASE: OFFLINE / ERROR");
+        if (manual) showToast(`ไม่สามารถเชื่อมต่อ Supabase ได้: ${lastErrorMsg}`);
       }
+
       renderAdminDashboard();
     }
 
@@ -1315,7 +1389,7 @@
       if (db.bpm_logs.length > 60) db.bpm_logs.length = 60;
       saveLocalCache();
       try {
-        await sbUpsert("bpm_logs", logEntry);
+        await sbSaveRow("bpm_logs", logEntry, "id");
       } catch (e) {}
     }
 
@@ -1461,7 +1535,7 @@
         renderAdminDashboard();
         showToast(`อนุมัติการชำระเงินห้อง ${bill.room_id} และบันทึกลงฐานข้อมูลแล้ว`);
       } catch (err) {
-        showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูลลง Supabase กรุณาลองใหม่");
+        showToast(`ไม่สามารถบันทึกได้: ${extractSupabaseError(err)}`);
       }
     }
 
@@ -1485,7 +1559,7 @@
         renderAdminDashboard();
         showToast(`ปฏิเสธสลิปห้อง ${bill.room_id} และแจ้งสถานะกลับไปยังผู้เช่าแล้ว`);
       } catch (err) {
-        showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูลลง Supabase");
+        showToast(`ไม่สามารถบันทึกได้: ${extractSupabaseError(err)}`);
       }
     }
 
@@ -1641,7 +1715,7 @@
       const btn = document.getElementById("saveBillBtn");
       btn.disabled = true;
       try {
-        await sbUpsert("bills", billRecord);
+        await sbSaveRow("bills", billRecord, "id");
         await sbPatch("rooms", `id=eq.${encodeURIComponent(room.id)}`, {
           water_prev: wCurr,
           electric_prev: eCurr
@@ -1659,7 +1733,7 @@
         renderAdminDashboard();
         showToast(`บันทึกใบแจ้งหนี้ ${billId} ลงฐานข้อมูล Supabase เรียบร้อยแล้ว`);
       } catch (err) {
-        showToast("เกิดข้อผิดพลาดในการบันทึกใบแจ้งหนี้ลงฐานข้อมูล");
+        showToast(`บันทึกใบแจ้งหนี้ไม่สำเร็จ: ${extractSupabaseError(err)}`);
       } finally {
         btn.disabled = false;
       }
@@ -1702,7 +1776,7 @@
         renderAdminDashboard();
         showToast(`ลบใบแจ้งหนี้ ${billId} ออกจากฐานข้อมูลแล้ว`);
       } catch (err) {
-        showToast("ไม่สามารถลบใบแจ้งหนี้ได้");
+        showToast(`ไม่สามารถลบใบแจ้งหนี้ได้: ${extractSupabaseError(err)}`);
       }
     }
 
@@ -1749,18 +1823,18 @@
       const btn = document.getElementById("saveRoomBtn");
       btn.disabled = true;
       try {
-        await sbUpsert("rooms", roomObj);
+        await sbSaveRow("rooms", roomObj, "id");
         const idx = db.rooms.findIndex(r => r.id === roomObj.id);
         if (idx !== -1) db.rooms[idx] = roomObj;
         else db.rooms.push(roomObj);
-        db.rooms.sort((a, b) => a.id.localeCompare(b.id));
+        db.rooms.sort((a, b) => String(a.id).localeCompare(String(b.id)));
         saveLocalCache();
         await recordBpmLog("SAVE_ROOM", `บันทึกข้อมูลห้องพัก ${roomObj.id} (${roomObj.tenant_name || "ว่าง"})`);
         resetRoomForm();
         renderAdminDashboard();
         showToast(`บันทึกข้อมูลห้อง ${roomObj.id} ลงฐานข้อมูล Supabase เรียบร้อยแล้ว`);
       } catch (err) {
-        showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูลห้องพักลงฐานข้อมูล");
+        showToast(`บันทึกข้อมูลห้องพักไม่สำเร็จ: ${extractSupabaseError(err)}`);
       } finally {
         btn.disabled = false;
       }
@@ -1776,7 +1850,7 @@
         renderAdminDashboard();
         showToast(`ลบห้องพัก ${roomId} ออกจากฐานข้อมูลแล้ว`);
       } catch (err) {
-        showToast("ไม่สามารถลบข้อมูลห้องพักได้");
+        showToast(`ไม่สามารถลบข้อมูลห้องพักได้: ${extractSupabaseError(err)}`);
       }
     }
 
@@ -1846,7 +1920,7 @@
     }
 
     async function updateMaintenanceItem(reqId) {
-      const req = db.maintenance_requests.find(m => m.id === reqId);
+      const req = db.maintenance_requests.find(m => String(m.id) === String(reqId));
       if (!req) return;
       const newStatus = document.getElementById(`maintStatus_${reqId}`).value;
       const newNote = document.getElementById(`maintNote_${reqId}`).value.trim();
@@ -1862,7 +1936,7 @@
         await recordBpmLog("UPDATE_MAINT", `อัปเดตคำร้อง ${reqId} ห้อง ${req.room_id} เป็น ${newStatus}`);
         showToast(`บันทึกสถานะคำร้อง ${reqId} ลงฐานข้อมูลแล้ว`);
       } catch (err) {
-        showToast("เกิดข้อผิดพลาดในการบันทึกสถานะคำร้อง");
+        showToast(`ไม่สามารถบันทึกสถานะคำร้องได้: ${extractSupabaseError(err)}`);
       }
     }
 
@@ -1898,14 +1972,23 @@
     }
 
     async function persistBannerArrayToCloud(newBannerArray) {
+      const ruleId = db.workflow_rules.id || 1;
+      const payload = {
+        ...db.workflow_rules,
+        id: ruleId,
+        banner_images: newBannerArray
+      };
+      const saved = await sbSaveRow("workflow_rules", payload, "id");
+      if (saved && saved.id) {
+        db.workflow_rules.id = saved.id;
+      }
       db.workflow_rules.banner_images = newBannerArray;
       saveLocalCache();
-      await sbUpsert("workflow_rules", {
-        ...db.workflow_rules,
-        id: 1,
-        banner_images: newBannerArray
-      });
       renderBannerPreviewGrid();
+
+      if (saved && !Object.prototype.hasOwnProperty.call(saved, "banner_images")) {
+        throw new Error("ตาราง workflow_rules ใน Supabase ยังไม่มีคอลัมน์ banner_images (กรุณาเพิ่มคอลัมน์ banner_images ชนิด jsonb ในตาราง workflow_rules)");
+      }
     }
 
     async function handleBannerFileUpload() {
@@ -1933,7 +2016,7 @@
       for (let i = 0; i < input.files.length; i++) {
         const file = input.files[i];
         try {
-          const { blob, dataUrl } = await compressBannerCanvas(file, 1400, 0.82);
+          const { blob } = await compressBannerCanvas(file, 1400, 0.82);
           const objectPath = `banners/banner_${Date.now()}_${i}.jpg`;
           let finalUrl = "";
 
@@ -1954,7 +2037,7 @@
             }
           } catch (storageErr) {}
 
-          // Fallback to compact Data URL stored directly in PostgreSQL JSONB if Storage bucket rejects
+          // Fallback to compact Data URL stored directly in PostgreSQL JSONB
           if (!finalUrl) {
             const compact = await compressBannerCanvas(file, 960, 0.72);
             finalUrl = compact.dataUrl;
@@ -1969,11 +2052,11 @@
         await persistBannerArrayToCloud(currentList);
         await recordBpmLog("UPLOAD_BANNER", `อัปโหลดรูปภาพแบนเนอร์ใหม่จำนวน ${uploadedCount} ภาพ`);
         input.value = "";
-        statusEl.textContent = `อัปโหลดแบนเนอร์จำนวน ${uploadedCount} ภาพและบันทึกลงฐานข้อมูลสำเร็จ`;
+        statusEl.textContent = `อัปโหลดแบนเนอร์จำนวน ${uploadedCount} ภาพและบันทึกลงฐานข้อมูล Supabase สำเร็จ`;
         statusEl.className = "alert-box alert-success";
         showToast("อัปโหลดรูปภาพแบนเนอร์และบันทึกลงฐานข้อมูลแล้ว");
       } catch (dbErr) {
-        statusEl.textContent = "เกิดข้อผิดพลาดในการบันทึกรายการแบนเนอร์ลงฐานข้อมูล";
+        statusEl.textContent = `เกิดข้อผิดพลาด: ${extractSupabaseError(dbErr)}`;
         statusEl.className = "alert-box alert-danger";
       } finally {
         btn.disabled = false;
@@ -1995,7 +2078,7 @@
         urlInput.value = "";
         showToast("เพิ่มลิงก์รูปภาพแบนเนอร์ลงฐานข้อมูลแล้ว");
       } catch (err) {
-        showToast("ไม่สามารถบันทึกลิงก์แบนเนอร์ลงฐานข้อมูลได้");
+        showToast(`ไม่สามารถบันทึกลิงก์แบนเนอร์ได้: ${extractSupabaseError(err)}`);
       }
     }
 
@@ -2008,7 +2091,7 @@
         await persistBannerArrayToCloud(list);
         showToast("อัปเดตลำดับแบนเนอร์ลงฐานข้อมูลแล้ว");
       } catch (err) {
-        showToast("ไม่สามารถบันทึกการเรียงลำดับได้");
+        showToast(`ไม่สามารถบันทึกการเรียงลำดับได้: ${extractSupabaseError(err)}`);
       }
     }
 
@@ -2020,7 +2103,7 @@
         await recordBpmLog("DELETE_BANNER", `ลบรูปภาพแบนเนอร์ลำดับที่ ${index + 1}`);
         showToast("ลบรูปภาพแบนเนอร์ออกจากฐานข้อมูลแล้ว");
       } catch (err) {
-        showToast("ไม่สามารถลบรูปภาพแบนเนอร์ได้");
+        showToast(`ไม่สามารถลบรูปภาพแบนเนอร์ได้: ${extractSupabaseError(err)}`);
       }
     }
 
@@ -2067,9 +2150,10 @@
 
     async function saveWorkflowRules(e) {
       e.preventDefault();
+      const ruleId = db.workflow_rules.id || 1;
       const updatedRules = {
         ...db.workflow_rules,
-        id: 1,
+        id: ruleId,
         project_name: document.getElementById("cfgProjectName").value.trim(),
         promptpay_id: document.getElementById("cfgPromptPay").value.trim(),
         admin_password: document.getElementById("cfgAdminPass").value.trim(),
@@ -2088,14 +2172,15 @@
       const btn = document.getElementById("saveSettingsBtn");
       btn.disabled = true;
       try {
-        await sbUpsert("workflow_rules", updatedRules);
+        const saved = await sbSaveRow("workflow_rules", updatedRules, "id");
+        if (saved && saved.id) updatedRules.id = saved.id;
         db.workflow_rules = updatedRules;
         saveLocalCache();
         await recordBpmLog("SAVE_RULES", "อัปเดตการตั้งค่าโครงการ อัตราค่าบริการ และคีย์ API");
         renderAdminDashboard();
         showToast("บันทึกการตั้งค่าทั้งหมดลงฐานข้อมูล Supabase เรียบร้อยแล้ว");
       } catch (err) {
-        showToast("เกิดข้อผิดพลาดในการบันทึกการตั้งค่าลงฐานข้อมูล");
+        showToast(`บันทึกการตั้งค่าไม่สำเร็จ: ${extractSupabaseError(err)}`);
       } finally {
         btn.disabled = false;
       }
