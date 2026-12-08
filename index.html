@@ -661,7 +661,7 @@
           <span class="brand-title" id="topProjectName">VoltFlow</span>
           <span class="status-micro-badge">ADMIN</span>
         </div>
-        <span class="sync-badge" id="cloudSyncStatus">SUPABASE: CONNECTING</span>
+        <span class="sync-badge" id="cloudSyncStatus">CLOUD: CONNECTING</span>
       </div>
       <div class="topbar-actions">
         <div class="theme-group" role="group" aria-label="โหมดสีหน้าจอ">
@@ -696,7 +696,7 @@
   <!-- Admin Dashboard View -->
   <main id="adminDashboardView" class="container hidden">
     <div class="page-header">
-      <span class="arcade-pill-label">SUPABASE CLOUD SYNCED</span>
+      <span class="arcade-pill-label">CLOUD DATABASE SYNCED</span>
       <h1 class="page-title" id="dashboardProjectTitle">ศูนย์ควบคุมผู้ดูแลระบบ</h1>
       <p class="page-sub">ข้อมูลทั้งหมดถูกบันทึกลงฐานข้อมูลกลาง สามารถเปิดตรวจสอบและแก้ไขจากทุกเบราว์เซอร์ได้ทันที</p>
     </div>
@@ -799,11 +799,11 @@
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="billDueDate">วันครบกำหนดชำระ</label>
-                <input type="date" id="billDueDate" class="form-control" required />
+                <input type="date" id="billDueDate" class="form-control" required onchange="recalcBillPreview()" />
               </div>
               <div class="form-group">
-                <label class="form-label" for="billLateFee">ค่าปรับล่าช้า (บาท)</label>
-                <input type="number" step="0.01" id="billLateFee" class="form-control" value="0" oninput="recalcBillPreview()" />
+                <label class="form-label" for="billLateFee">ค่าปรับล่าช้า (คำนวณอัตโนมัติ)</label>
+                <input type="number" step="0.01" id="billLateFee" class="form-control" value="0" readonly />
               </div>
             </div>
 
@@ -1183,7 +1183,7 @@
     function setCloudStatus(isOnline, detailText = "") {
       const badge = document.getElementById("cloudSyncStatus");
       if (isOnline) {
-        badge.textContent = detailText || "SUPABASE CLOUD: SYNCED";
+        badge.textContent = detailText || "CLOUD: SYNCED";
         badge.classList.add("online");
       } else {
         badge.textContent = detailText || "LOCAL CACHE MODE";
@@ -1368,11 +1368,11 @@
         }
 
         saveLocalCache();
-        setCloudStatus(true, "SUPABASE CLOUD: SYNCED");
-        if (manual) showToast("ซิงก์ข้อมูลล่าสุดจากฐานข้อมูล Supabase เรียบร้อยแล้ว");
+        setCloudStatus(true, "CLOUD: SYNCED");
+        if (manual) showToast("ซิงก์ข้อมูลล่าสุดจากฐานข้อมูลเรียบร้อยแล้ว");
       } else {
-        setCloudStatus(false, "SUPABASE: OFFLINE / ERROR");
-        if (manual) showToast(`ไม่สามารถเชื่อมต่อ Supabase ได้: ${lastErrorMsg}`);
+        setCloudStatus(false, "CLOUD: OFFLINE / ERROR");
+        if (manual) showToast(`ไม่สามารถเชื่อมต่อฐานข้อมูลได้: ${lastErrorMsg}`);
       }
 
       renderAdminDashboard();
@@ -1583,6 +1583,17 @@
     }
 
     // Tab 2: Billing
+    // Late fee = days past due date x late fee per day (from settings)
+    function calcAutoLateFee(dueDate) {
+      const rate = Number(db.workflow_rules.late_fee_per_day || 0);
+      if (!dueDate || rate <= 0) return 0;
+      const due = new Date(`${dueDate}T00:00:00`);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const days = Math.floor((today - due) / 86400000);
+      return days > 0 ? Number((days * rate).toFixed(2)) : 0;
+    }
+
     function renderBillingTab() {
       const select = document.getElementById("billRoomSelect");
       const prevVal = select.value;
@@ -1631,7 +1642,8 @@
       const wCurr = Number(document.getElementById("billWaterCurr").value || 0);
       const ePrev = Number(document.getElementById("billElecPrev").value || 0);
       const eCurr = Number(document.getElementById("billElecCurr").value || 0);
-      const lateFee = Number(document.getElementById("billLateFee").value || 0);
+      const lateFee = calcAutoLateFee(document.getElementById("billDueDate").value);
+      document.getElementById("billLateFee").value = lateFee.toFixed(2);
 
       const wUnits = Math.max(0, wCurr - wPrev);
       const eUnits = Math.max(0, eCurr - ePrev);
@@ -1664,7 +1676,7 @@
       const ePrev = Number(document.getElementById("billElecPrev").value || 0);
       const eCurr = Number(document.getElementById("billElecCurr").value || 0);
       const dueDate = document.getElementById("billDueDate").value;
-      const lateFee = Number(document.getElementById("billLateFee").value || 0);
+      const lateFee = calcAutoLateFee(dueDate);
 
       if (wCurr < wPrev || eCurr < ePrev) {
         showToast("เลขมิเตอร์ครั้งนี้ต้องไม่น้อยกว่าเลขมิเตอร์ครั้งก่อน");
@@ -1731,7 +1743,9 @@
 
         await recordBpmLog("ISSUE_BILL", `บันทึกใบแจ้งหนี้ ${billId} ห้อง ${room.id} ยอดสุทธิ ${formatCurrency(totalAmount)} บาท`);
         renderAdminDashboard();
-        showToast(`บันทึกใบแจ้งหนี้ ${billId} ลงฐานข้อมูล Supabase เรียบร้อยแล้ว`);
+        showToast(`บันทึกใบแจ้งหนี้ ${billId} ลงฐานข้อมูลเรียบร้อยแล้ว`);
+        // Clear the meter form for the next reading: new previous = saved current
+        onSelectBillRoom();
       } catch (err) {
         showToast(`บันทึกใบแจ้งหนี้ไม่สำเร็จ: ${extractSupabaseError(err)}`);
       } finally {
@@ -1832,7 +1846,7 @@
         await recordBpmLog("SAVE_ROOM", `บันทึกข้อมูลห้องพัก ${roomObj.id} (${roomObj.tenant_name || "ว่าง"})`);
         resetRoomForm();
         renderAdminDashboard();
-        showToast(`บันทึกข้อมูลห้อง ${roomObj.id} ลงฐานข้อมูล Supabase เรียบร้อยแล้ว`);
+        showToast(`บันทึกข้อมูลห้อง ${roomObj.id} ลงฐานข้อมูล เรียบร้อยแล้ว`);
       } catch (err) {
         showToast(`บันทึกข้อมูลห้องพักไม่สำเร็จ: ${extractSupabaseError(err)}`);
       } finally {
@@ -1855,7 +1869,7 @@
     }
 
     function copyMagicLink(roomId, pin) {
-      const base = window.location.href.replace(/admin\.html.*$/i, "tenant.html");
+      const base = new URL("tenant.html", window.location.href).href.split(/[?#]/)[0];
       const url = `${base}?room=${encodeURIComponent(roomId)}&pin=${encodeURIComponent(pin)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => {
@@ -1987,7 +2001,7 @@
       renderBannerPreviewGrid();
 
       if (saved && !Object.prototype.hasOwnProperty.call(saved, "banner_images")) {
-        throw new Error("ตาราง workflow_rules ใน Supabase ยังไม่มีคอลัมน์ banner_images (กรุณาเพิ่มคอลัมน์ banner_images ชนิด jsonb ในตาราง workflow_rules)");
+        throw new Error("ตาราง workflow_rules ยังไม่มีคอลัมน์ banner_images (กรุณาเพิ่มคอลัมน์ banner_images ชนิด jsonb ในตาราง workflow_rules)");
       }
     }
 
@@ -2052,7 +2066,7 @@
         await persistBannerArrayToCloud(currentList);
         await recordBpmLog("UPLOAD_BANNER", `อัปโหลดรูปภาพแบนเนอร์ใหม่จำนวน ${uploadedCount} ภาพ`);
         input.value = "";
-        statusEl.textContent = `อัปโหลดแบนเนอร์จำนวน ${uploadedCount} ภาพและบันทึกลงฐานข้อมูล Supabase สำเร็จ`;
+        statusEl.textContent = `อัปโหลดแบนเนอร์จำนวน ${uploadedCount} ภาพและบันทึกลงฐานข้อมูลสำเร็จ`;
         statusEl.className = "alert-box alert-success";
         showToast("อัปโหลดรูปภาพแบนเนอร์และบันทึกลงฐานข้อมูลแล้ว");
       } catch (dbErr) {
@@ -2178,7 +2192,7 @@
         saveLocalCache();
         await recordBpmLog("SAVE_RULES", "อัปเดตการตั้งค่าโครงการ อัตราค่าบริการ และคีย์ API");
         renderAdminDashboard();
-        showToast("บันทึกการตั้งค่าทั้งหมดลงฐานข้อมูล Supabase เรียบร้อยแล้ว");
+        showToast("บันทึกการตั้งค่าทั้งหมดลงฐานข้อมูลเรียบร้อยแล้ว");
       } catch (err) {
         showToast(`บันทึกการตั้งค่าไม่สำเร็จ: ${extractSupabaseError(err)}`);
       } finally {
